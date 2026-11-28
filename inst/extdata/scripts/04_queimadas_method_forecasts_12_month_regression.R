@@ -604,11 +604,11 @@ break_lines <-
 
 logger::log_info("Plot forecast using queimadas method...")
 
-for (i in seq_len(nrow(sat_tb))) {
-  sat_x <- sat_tb[["satelite_x"]][[i]]
-  sat_y <- sat_tb[["satelite_y"]][[i]]
+for (i in seq_len(nrow(sat_12_tb))) {
+  sat_x <- sat_12_tb[["satelite_x"]][[i]]
+  sat_y <- sat_12_tb[["satelite_y"]][[i]]
   p <-
-    sat_tb[["plot_queimadas"]][[i]] +
+    sat_12_tb[["plot_queimadas_12"]][[i]] +
     ggplot2::scale_x_continuous(breaks = break_lines) +
     ggplot2::xlab("Time") +
     ggplot2::ylab("Number of events") +
@@ -629,7 +629,7 @@ for (i in seq_len(nrow(sat_tb))) {
   plot_file <- file.path(
     out_dir,
     "figures",
-    paste0("plot_forecast_", sat_y, "_along_", sat_x, ".png")
+    paste0("plot_forecast_12_", sat_y, "_along_", sat_x, ".png")
   )
   logger::log_info("Saving plot to file: ", basename(plot_file))
   ggplot2::ggsave(
