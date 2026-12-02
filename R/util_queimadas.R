@@ -94,12 +94,10 @@ get_modis_collections_dates <- function() {
 #'
 get_queimadas_web_table <- function(data_tb) {
   f <- fit <- month <- period <- r <- year <- NULL
-
   stopifnot(
     "Missing columns in forecast data frame!" =
       c("period", "fit") %in% colnames(data_tb)
   )
-
   # Split the period into year and mont and then organize years into rows
   # months into columns.
   yxm_tb <-
@@ -110,16 +108,11 @@ get_queimadas_web_table <- function(data_tb) {
       into = c("year", "month"),
       sep = "-"
     ) |>
-    dplyr::mutate(
-      month = stringr::str_c("m", month)
-    ) |>
-    tidyr::pivot_wider(
-      id_cols = year,
-      names_from = month,
-      values_from = fit
-    ) |>
-    dplyr::select(year, sort(tidyselect::peek_vars()))
-
+    ymv2yrmc(
+        cyear = "year",
+        cmonth = "month",
+        cvalue = "fit"
+    )
   # Add the total of each year (rows).
   yxm_yt_tb <-
     yxm_tb |>
@@ -129,7 +122,6 @@ get_queimadas_web_table <- function(data_tb) {
         na.rm = TRUE
       )
     )
-
   # Get the column totals (month and year total).
   ct_tb <-
     tibble::tribble(
@@ -153,14 +145,12 @@ get_queimadas_web_table <- function(data_tb) {
     ) |>
     dplyr::select(-f) |>
     tidyr::unnest(r)
-
   # Merge the data and the bottom columns.
   res <-
     yxm_yt_tb |>
     dplyr::bind_rows(
       dplyr::rename(ct_tb, year = "fname")
     )
-
   return(res)
 }
 
@@ -305,4 +295,126 @@ get_file_path_row <- function(file_path) {
     ) |>
     as.character()
   return(pr)
+}
+
+
+
+#' Transform a year-month-table into a year-row and month-column one
+#'
+#' @description
+#' Given a 3-column data frame (year, month, value ), get a new data frame 
+#' where the years are in the rows and the months in the columns.
+#'
+#' @param data_df a data frame.
+#' @param cyear,cmonth,cvalue a character(1). Column names in `data_df`.
+#'
+#' @return a tibble 
+#'
+#' @export
+#'
+ymv2yrmc <- function(data_df, cyear, cmonth, cvalue) {
+  .data <- month_names <- NULL
+  stopifnot("Columns not found!" =
+      all(c(cyear, cmonth, cvalue) %in% colnames(data_df)))
+  expected_months <- sprintf("%02d", 1:12)
+  stopifnot(
+    "No valid month found in data!" = 
+    any(expected_months %in% unique(as.character(data_df[[cmonth]])))
+  )
+
+  my_na <- NA_real_
+  if (inherits(x = data_df[[cvalue]], what = "character") ||
+    inherits(x = data_df[[cvalue]], what = "factor")) {
+    my_na <- NA_character_
+  }
+
+  # Are months complete?
+  months_found <-
+    data_df |>
+    dplyr::pull(.data[[cmonth]]) |>
+    as.character() |>
+    unique() |>
+    sort()
+  months_missing <- setdiff(expected_months, months_found)
+
+  # Re-shape the given data.
+  yrmc_df <-
+    data_df |>
+    dplyr::mutate(
+      month_names = stringr::str_c("m", .data[[cmonth]])
+    ) |>
+    tidyr::pivot_wider(
+      id_cols = tidyselect::all_of(cyear),
+      names_from = month_names,
+      values_from = tidyselect::all_of(cvalue)
+    ) |>
+    dplyr::arrange(.data[[cyear]])
+
+  # Add the missing months.
+  if (length(months_missing) > 0) {
+    yrmc_df[paste0("m", months_missing)] <- my_na
+  }
+ 
+  # Sort columns.
+  yrmc_df <- yrmc_df[unique(c(cyear, sort(colnames(yrmc_df))))]
+
+  return(yrmc_df)
+}
+
+
+#' Utilitary to format the given tibble
+#'
+#' @description
+#' Format a forecast tibble (year, month, forecast, etc) into one with years in
+#' the rows and months in the columns. This functions can deal with the
+#' forecast values represented by character.
+#'
+#' @param fc_ts A tibble.
+#'
+#' @return a tibble with year data in the rows and month data in the columns.
+#'
+#' @export
+#'
+get_queimadas_web_table2 <- function (fc_ts) {
+  ci <- data_ts <- data_ts_web <- m <- path_row <- NULL
+  period <- ts_value <- ts_upr <- ts_value <- y <- NULL
+  res <- 
+    fc_ts |>
+    dplyr::select(path_row, period, ts_value, ts_upr) |>
+    # Merge forecast and confidence intervals into a single column.
+    # NOTE: Assume the absolute differente from both the lower and upper CI to
+    # the forecast is the same.
+    dplyr::mutate(
+      ci = stringr::str_c("+/-", round(ts_upr - ts_value, digits = 1), sep = ""),
+      ts_value = stringr::str_c(round(ts_value, digits = 1), ci, sep = " ")
+    ) |>
+    dplyr::select(path_row, period, ts_value) |>
+    tidyr::nest(
+      .by = path_row,
+      .key = "data_ts"
+    ) |>
+    dplyr::mutate(
+      data_ts_web = purrr::map(
+        .x = data_ts,
+        .f = function(data_ts, path_row, filepath) {
+          ymrc_tb <-
+            data_ts |>
+            tidyr::separate(
+              col = period,
+              into = c("y", "m"),
+              sep = "-"
+            ) |>
+            dplyr::select(y, m, ts_value) |>
+            ymv2yrmc(
+              cyear = "y",
+              cmonth = "m",
+              cvalue = "ts_value"
+            )
+          return(ymrc_tb)
+        }
+      )
+    ) |>
+    dplyr::select(-data_ts) |>
+    tidyr::unnest(data_ts_web)
+  return(res)
 }

@@ -751,6 +751,32 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
     dplyr::select(path_row, overlap_ts, plot_lm12_data) |>
     tidyr::unnest(plot_lm12_data)
 
+  # Write to disc as CSVs lm12_ts
+  forecast_lm12_ts_file <-
+    get_plot_fname(
+      out_dir = out_dir_tables,
+      sat_x = satelite_x,
+      sat_sep = "_xy_",
+      sat_y = satelite_y,
+      suffix = "forecast_lm12_ts"
+    )
+
+  forecast_lm12_ts_file_ymv <- paste0(forecast_lm12_ts_file, ".csv")
+  readr::write_csv(
+    x = lm12_ts,
+    file =  forecast_lm12_ts_file_ymv
+  )
+
+# Write lm12_ts using queimadas style.
+  lm12_ts_web <-
+    get_queimadas_web_table2(fc_ts = lm12_ts)
+
+  forecast_lm12_ts_file_yrmc <-paste0(forecast_lm12_ts_file, "_web.csv")
+  readr::write_csv(
+    x = lm12_ts_web,
+    file = forecast_lm12_ts_file_yrmc
+  )
+
   lm01_ts <-
     plot_tb |>
     dplyr::select(path_row, overlap_ts, plot_lm01_data) |>
@@ -764,34 +790,37 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
     dplyr::select(-has_data) |>
     tidyr::unnest(plot_lm01_data)
 
-  # Write to disc as CSVs lm12_ts and lm01_ts
-  forecast_lm12_ts_file <- get_plot_fname(
-    out_dir = out_dir_tables,
-    sat_x = satelite_x,
-    sat_sep = "_xy_",
-    sat_y = satelite_y,
-    suffix = "forecast_lm12_ts.csv"
-  )
-  readr::write_csv(
-    x = lm12_ts,
-    file = forecast_lm12_ts_file
-  )
-  forecast_lm01_ts_file <- get_plot_fname(
-    out_dir = out_dir_tables,
-    sat_x = satelite_x,
-    sat_sep = "_xy_",
-    sat_y = satelite_y,
-    suffix = "forecast_lm01_ts.csv"
-  )
+  forecast_lm01_ts_file <-
+      get_plot_fname(
+      out_dir = out_dir_tables,
+      sat_x = satelite_x,
+      sat_sep = "_xy_",
+      sat_y = satelite_y,
+      suffix = "forecast_lm01_ts"
+    )
+
+  forecast_lm01_ts_file_ymv <- paste0(forecast_lm01_ts_file, ".csv")
   readr::write_csv(
     x = lm01_ts,
-    file = forecast_lm01_ts_file
+    file = forecast_lm01_ts_file_ymv
+  )
+
+# Write lm01_ts using queimadas style.
+  lm01_ts_web <-
+    get_queimadas_web_table2(fc_ts = lm01_ts)
+
+  forecast_lm01_ts_file_yrmc <- paste0(forecast_lm01_ts_file, "_web.csv")
+  readr::write_csv(
+    x = lm01_ts_web,
+    file = forecast_lm01_ts_file_yrmc
   )
 
   return(
     tibble::tibble(
-      forecast_lm12_ts_file = forecast_lm12_ts_file,
-      forecast_lm01_ts_file = forecast_lm01_ts_file 
+      forecast_lm12_ts_file_ymv  = forecast_lm12_ts_file_ymv,
+      forecast_lm12_ts_file_yrmc = forecast_lm12_ts_file_yrmc,
+      forecast_lm01_ts_file_ymv  = forecast_lm01_ts_file_ymv,
+      forecast_lm01_ts_file_yrmc = forecast_lm01_ts_file_yrmc
     )
   )
 }

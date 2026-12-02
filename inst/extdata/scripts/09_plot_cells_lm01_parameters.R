@@ -11,7 +11,8 @@ library(queimadas)
 
 #---- Configuration ----
 
-rds_dir <- "/home/alber/Documents/github/slides/queimadas/slides/figures_R/s08/cell_lm"
+rds_dir <-
+  "/home/alber/Documents/github/slides/queimadas/slides/figures_R/s08/cell_lm"
 stopifnot("Directory with RDS files not found!" = dir.exists(rds_dir))
 
 grid_gpkg <-
@@ -97,7 +98,6 @@ data_tb <-
     )
   ) |>
   tidyr::unnest(data_tb)
-
 
 #TODO: Remove if clause!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # rsquared_tb_rds <- "/home/alber/Downloads/rsquared_tb.RDS" #TODO: Remove!!!!! 
@@ -425,7 +425,16 @@ fit_tb <-
       .x = forecast_tb,
       .f = get_plot_forecast
     )
-  ) |>
+  )
+
+|>
+
+res = fit_tb
+i = 22
+satelite_x = res$satelite_x[[i]]
+satelite_y = res$satelite_y[[i]]
+plot_tb = res$plot_tb[[i]]
+
   # Save the plots and the data!
   dplyr::mutate(
     plot_data_files = purrr::pmap(
