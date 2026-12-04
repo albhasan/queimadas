@@ -10,7 +10,8 @@ get_queimadas_web_table2(fc_ts)
 \item{fc_ts}{A tibble.}
 }
 \value{
-a tibble with year data in the rows and month data in the columns.
+a tibble (or NA). The tibble contains year data in the rows and
+month data in the columns.
 }
 \description{
 Format a forecast tibble (year, month, forecast, etc) into one with years in

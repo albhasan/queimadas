@@ -805,15 +805,18 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
     file = forecast_lm01_ts_file_ymv
   )
 
-# Write lm01_ts using queimadas style.
+  # Write lm01_ts using queimadas style.
   lm01_ts_web <-
     get_queimadas_web_table2(fc_ts = lm01_ts)
 
-  forecast_lm01_ts_file_yrmc <- paste0(forecast_lm01_ts_file, "_web.csv")
-  readr::write_csv(
-    x = lm01_ts_web,
-    file = forecast_lm01_ts_file_yrmc
-  )
+  forecast_lm01_ts_file_yrmc <- NA
+  if (length(lm01_ts_web) == 1 && is.na(lm01_ts_web) == FALSE) {
+    forecast_lm01_ts_file_yrmc <- paste0(forecast_lm01_ts_file, "_web.csv")
+    readr::write_csv(
+      x = lm01_ts_web,
+      file = forecast_lm01_ts_file_yrmc
+    )
+  }
 
   return(
     tibble::tibble(

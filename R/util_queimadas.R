@@ -371,13 +371,19 @@ ymv2yrmc <- function(data_df, cyear, cmonth, cvalue) {
 #'
 #' @param fc_ts A tibble.
 #'
-#' @return a tibble with year data in the rows and month data in the columns.
+#' @return a tibble (or NA). The tibble contains year data in the rows and
+#' month data in the columns.
 #'
 #' @export
 #'
 get_queimadas_web_table2 <- function (fc_ts) {
   ci <- data_ts <- data_ts_web <- m <- path_row <- NULL
   period <- ts_value <- ts_upr <- ts_value <- y <- NULL
+
+  if (nrow(fc_ts) == 0) {
+    return(NA)
+  }
+
   res <- 
     fc_ts |>
     dplyr::select(path_row, period, ts_value, ts_upr) |>

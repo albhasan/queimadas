@@ -82,7 +82,7 @@ grid_sf <-
   dplyr::filter(path_row %in% path_row_br)
 rm(path_row_br)
 
-# Read the aggredated data of each cell in the grid.
+# Read the aggregated data for each cell in the grid.
 data_tb <-
   rds_dir |>
   list.files(
@@ -98,14 +98,6 @@ data_tb <-
     )
   ) |>
   tidyr::unnest(data_tb)
-
-#TODO: Remove if clause!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# rsquared_tb_rds <- "/home/alber/Downloads/rsquared_tb.RDS" #TODO: Remove!!!!! 
-# if (file.exists(rsquared_tb_rds)) { # TODO: remove
-#   warning("rsquared tibble was already proccessed. Loading old file...") #TODO: Remove!!!!!
-#   readRDS(rsquared_tb_rds)  #TODO: Remove!!!!!
-# } else {   #TODO: Remove!!!!!
-
 
 # Process the lm12 r-squared data.
 rsquared_lm12_tb <-
@@ -402,11 +394,6 @@ export_lm01_rsquared_tb <-
     progress = FALSE
   )
 
-
-
-#   saveRDS(object = rsquared_tb, file = rsquared_tb_rds)  #TODO: Remove!!!!!
-# } #TODO: Remove!!!!! - This closes the if loop of rsquared_tb_rds
-
 fit_tb <-
   data_tb |>
   dplyr::select(
@@ -425,23 +412,16 @@ fit_tb <-
       .x = forecast_tb,
       .f = get_plot_forecast
     )
-  )
-
-|>
-
-res = fit_tb
-i = 22
-satelite_x = res$satelite_x[[i]]
-satelite_y = res$satelite_y[[i]]
-plot_tb = res$plot_tb[[i]]
-
+  ) |>
   # Save the plots and the data!
   dplyr::mutate(
     plot_data_files = purrr::pmap(
       .l = list(satelite_x, satelite_y, plot_tb),
       .f = save_forecast_data,
       out_dir_tables = out_dir_tables
-    ),
+    )
+  ) |>
+  dplyr::mutate(
     plot_ts_files = purrr::pmap(
       .l = list(satelite_x, satelite_y, plot_tb),
       .f = save_forecast_plot,

@@ -161,5 +161,17 @@ test_that("ymv2yrmc works", {
 })
 
 test_that("get_queimadas_web_table2 works", {
-  #TODO:
+
+  fc_ts <-
+    data.frame(
+      path_row = character(),
+      overlap_ts = integer(),
+      plot_lm01_data = integer()
+    )
+
+  expect_equal(
+    object = get_queimadas_web_table2(fc_ts),
+    expected = NA
+  )
+
 })
