@@ -450,7 +450,7 @@ lm_01_param_tb <-
     }
   )
 
-logger::log_info("Writting lm 01 regression forecast to CSV and TEX...")
+logger::log_info("Writting lm 01 regression forecast to CSV and LATEX...")
 
 lm_01_forecast_tb <-
   sat_01_tb |>
