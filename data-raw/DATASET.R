@@ -52,8 +52,12 @@ lm_file <- path.expand(
 ts_file <- path.expand(
   "~/Documents/results/r_packages/queimadas/cell_ts/active-fires_233_067.RDS"
 )
+cell_224_065 <- path.expand(
+  "~/Documents/github/slides/queimadas/slides/figures_R/s08/cell_lm/active-fires_224_065_lm.RDS"
+)
 
 test_lm <- readRDS(lm_file)
 test_ts <- readRDS(ts_file)
+cell_224_065 <- readRDS(cell_224_065)
 
-usethis::use_data(test_ts, test_lm, internal = TRUE, overwrite = TRUE)
+usethis::use_data(test_ts, test_lm, cell_224_065, internal = TRUE, overwrite = TRUE)
