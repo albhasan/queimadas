@@ -211,7 +211,7 @@ get_brazil_year_month_cell <- function(db_con, table_name) {
 #' @export
 #'
 get_brazil_year_month_state <- function(db_con, table_name) {
-
+  afternoon <- data_pas <- estado <- period <- satelite <- NULL
   res <-
     db_con |>
     get_brazil(table_name = table_name) |>
