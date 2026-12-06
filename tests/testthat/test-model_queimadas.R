@@ -7,7 +7,62 @@ test_that("get_sat_data_cell works", {
 })
 
 test_that("fit_lm_12_months works", {
-  # TODO:
+  
+  data_tb <- cell_224_065
+  x_df = data_tb$x_df[[2]]
+  y_df = data_tb$y_df[[2]]
+  colnames(x_df) <- c("period", "x")
+  colnames(y_df) <- c("period", "y")
+
+  obj <-
+    fit_lm_12_months (
+      x_df = x_df,
+      y_df = y_df,
+      formula = "y ~ x",
+      clevel = 0.95
+    )
+  obj_lm <- obj[["model"]]
+  obj_data <- obj[["data"]]
+
+  train_tb <-
+    dplyr::inner_join(
+      x = x_df,
+      y = y_df,
+      by = "period"
+    )
+  expected_lm <-
+    lm(
+      formula = "y ~ x",
+      data = dplyr::select(train_tb, x, y)
+    )
+  expected_data <-
+    predict.lm(
+      object = expected_lm,
+      newdata = obj_data["x"],
+      interval = "confidence",
+      level = 0.95
+    )
+
+  expect_equal(
+    obj = broom::tidy(obj_lm),
+    expected = broom::tidy(expected_lm)
+  )
+  expect_equal(
+    obj = obj_data[c("fit", "lwr", "upr")],
+    expected = as.data.frame(expected_data)
+  )
+
+  res =
+    data_tb |>
+    dplyr::filter(
+      satelite_x == "AQUA_M-T",
+      satelite_y == "NOAA-20"
+    ) |>
+    dplyr::select(satelite_x, satelite_y, x_df, y_df, forecast_12_df)
+
+  nrow(res$forecast_12_df[[1]])
+  nrow(res$x_df[[1]])
+
 })
 
 test_that(" fit_lm_01_months", {
@@ -86,6 +141,7 @@ test_that("overlap_len works", {
 })
 
 test_that("get_ts_overlap works", {
+  # Overlap.
   x <- sample(x = 1:49, size = 1):sample(x = 51:99, size = 1)
   y <- sample(x = 1:49, size = 1):sample(x = 51:99, size = 1)
   x_df <- data.frame(period = x)
@@ -101,10 +157,105 @@ test_that("get_ts_overlap works", {
   expect_error(
     get_ts_overlap(x_df = x_df, y_df = y_df, cname = "period")
   )
+
+  # No overlap.
+  x <- sample(x =  1:20, size = 1):sample(x = 21:40, size = 1)
+  y <- sample(x = 41:60, size = 1):sample(x = 61:99, size = 1)
+  x_df <- data.frame(period = x)
+  y_df <- data.frame(period = y)
+  res <- get_ts_overlap(x_df = x_df, y_df = y_df, cname = "period")
+  expect_equal(
+    object = nrow(res),
+    expected = 0
+  )
+
+  # Partial overlap.
+  x <- 1:20
+  y <- 11:30
+  x_df <- data.frame(period = x)
+  y_df <- data.frame(period = y)
+  res <- get_ts_overlap(x_df = x_df, y_df = y_df, cname = "period")
+  expect_equal(
+    object = res[["period"]],
+    expected = 11:20
+  )
+
+  expect_true(nrow(res) <= nrow(x_df))
+  expect_true(nrow(res) <= nrow(y_df))
+
 })
 
 test_that("get_ts_overlap works with real data", {
-#TODO:
+
+  data_tb <- cell_224_065
+  x_df <- data_tb[["x_df"]]
+  y_df <- data_tb[["y_df"]]
+
+  overlap <-
+    data_tb |>
+    dplyr::select(satelite_x, satelite_y, x_df, y_df) |>
+    dplyr::mutate(
+      obj = purrr::map2(
+        .x = x_df,
+        .y = y_df,
+        .f = get_ts_overlap,
+        cname = "period"
+      )
+    ) |>
+    dplyr::mutate(
+      expected = purrr::map2(
+        .x = x_df,
+        .y = y_df,
+        .f = function(x_df, y_df) {
+          dplyr::inner_join(
+            x = x_df,
+            y = y_df,
+            by = "period"
+          )
+        }
+      ) 
+    ) |>
+    dplyr::mutate(
+      obj_nrow = purrr::map_int(
+        .x = obj,
+        .f = nrow
+      ),
+      expected_nrow = purrr::map_int(
+        .x = expected,
+        .f = nrow
+      )
+    ) |>
+    dplyr::mutate(
+      obj_ncol = purrr::map_int(
+        .x = obj,
+        .f = ncol
+      ),
+      expected_ncol= purrr::map_int(
+        .x = expected,
+        .f = ncol
+      ),
+      nrow_x = purrr::map_int(
+        .x = x_df,
+        .f = nrow
+      ),
+      nrow_y = purrr::map_int(
+        .x = y_df,
+        .f = nrow
+      )
+    )
+
+  expect_equal(
+    object = overlap[["obj_nrow"]],
+    expected = overlap[["expected_nrow"]]
+  )
+  expect_equal(
+    object = overlap[["obj_ncol"]],
+    expected = overlap[["expected_ncol"]]
+  )
+
+  expect_true(all(nrow(overlap[["expected_ncol"]]) <= nrow(overlap[["nrow_x"]])))
+  expect_true(all(nrow(overlap[["expected_ncol"]]) <= nrow(overlap[["nrow_y"]])))
+
 })
 
 test_that("predict_ci_01 works", {

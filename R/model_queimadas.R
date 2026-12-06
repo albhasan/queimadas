@@ -253,7 +253,8 @@ get_ts_overlap <- function(x_df, y_df, cname) {
   data_df <- merge(
     y = y_df,
     x = x_df,
-    by = cname
+    by = cname,
+    all = FALSE
   )
   return(data_df)
 }
