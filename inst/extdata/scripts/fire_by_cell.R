@@ -6,11 +6,11 @@
 #       rows in the data extracted from the model.
 #------------------------------------------------------------------------------
 # ./fire_by_cell.R
-# -f /home/alber/Documents/results/r_packages/queimadas/cell_ts/active-fires_233_067.RDS
+# -f /mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s07/cell_ts/active-fires_233_067.rds
 # -o /home/alber/Documents/results/r_packages/queimadas/cell_lm
 #
 # ./fire_by_cell.R
-# -f /home/alber/Documents/results/r_packages/queimadas/cell_ts/active-fires_224_065.RDS
+# -f /mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s07/cell_ts/active-fires_224_065.RDS
 # -o /home/alber/Documents/results/r_packages/queimadas/cell_lm
 #------------------------------------------------------------------------------
 # Object sat_lm_tb
