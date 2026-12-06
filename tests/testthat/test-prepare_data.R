@@ -52,4 +52,9 @@ test_that("get_sat_pairs works", {
 
 test_that("get_brazil_year_month_cell works", {
   # TODO:
+  # NOTE: This test would required a db connection. The actual DB is large.
+})
+test_that("get_brazil_year_month_state works", {
+  # TODO:
+  # NOTE: This test would required a db connection. The actual DB is large.
 })
