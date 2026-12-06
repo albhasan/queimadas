@@ -11,8 +11,9 @@ get_file_state(file_path)
 "active-fires_SP.RDS").}
 }
 \value{
-a character(1). The path and row in the file name (e.g. "SP").
+a character(1). The state abbreviation in the file name (e.g. "SP").
 }
 \description{
-Given a file path, return the state abbreviation embedded in it.
+Given a file path, return the state abbreviation embedded in it. The states'
+abbreviations are available in the table \code{queimadas::brstate_tb}.
 }

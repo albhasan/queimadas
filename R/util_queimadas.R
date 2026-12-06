@@ -305,12 +305,13 @@ get_file_path_row <- function(file_path) {
 #' Get the state name abbrevaition in the given file name
 #'
 #' @description
-#' Given a file path, return the state abbreviation embedded in it.
+#' Given a file path, return the state abbreviation embedded in it. The states'
+#' abbreviations are available in the table `queimadas::brstate_tb`.
 #'
 #' @param file_path a character(1). A path to a file (e.g.
 #' "active-fires_SP.RDS").
 #'
-#' @return a character(1). The path and row in the file name (e.g. "SP").
+#' @return a character(1). The state abbreviation in the file name (e.g. "SP").
 #'
 #' @export
 #'
@@ -327,6 +328,26 @@ get_file_state <- function(file_path) {
     warning(sprintf("No state found in file's name %s", basename(file_path)))
   }
   return(st)
+}
+
+
+
+#' Get the biome name abbrevaition in the given file name
+#'
+#' @description
+#' Given a file path, return the biome abbreviation embedded in it. The biomes'
+#' abbrevaitions are available in the table `queimadas::biomes_tb`.
+#'
+#' @param file_path a character(1). A path to a file (e.g.
+#' "active-fires_AA.RDS").
+#'
+#' @return a character(1). The biome abbrevaition in the file name (e.g. "AA").
+#'
+#' @export
+#'
+get_file_biome <- function(file_path) {
+  bm <- get_file_state(file_path)
+  return(bm)
 }
 
 

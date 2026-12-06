@@ -125,7 +125,7 @@ test_that("get_file_state works", {
     )
   )
 
-  # NOTE: Fake state don't raise a warning.
+  # NOTE: Fake state doesn't raise a warning.
   fakepath <- "/fake_path/active-fires_NA_lm.RDS"
   expect_equal(
     object = get_file_state(fakepath),
@@ -151,6 +151,61 @@ test_that("get_file_state works", {
   suppressWarnings(
     expect_equal(
       object = get_file_state(fakepath),
+      expected = NA_character_
+    )
+  )
+
+})
+
+test_that("get_file_biome works", {
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_AA_lm.RDS"
+  expect_equal(
+    object = get_file_biome(realpath),
+    expected = "AA"
+  )
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_AA.RDS"
+  expect_equal(
+    object = get_file_biome(realpath),
+    expected = "AA"
+  )
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_224_065_lm.RDS"
+  expect_warning(get_file_biome(realpath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_biome(realpath),
+      expected = NA_character_
+    )
+  )
+
+  # NOTE: Fake biome doesn't raise a warning.
+  fakepath <- "/fake_path/active-fires_NA_lm.RDS"
+  expect_equal(
+    object = get_file_biome(fakepath),
+    expected = "NA"
+  )
+
+  # NOTE: Double biome only returns the first one.
+  fakepath <- "/fake_path/active-fires_AA_MC_lm.RDS"
+  expect_equal(
+    object = get_file_biome(fakepath),
+    expected = "AA"
+  )
+
+  # NOTE: Funtiosn return only first two letter of biome's name.
+  fakepath <- "/fake_path/active-fires_AAA_lm.RDS"
+  expect_equal(
+    object = get_file_biome(fakepath),
+    expected = "AA"
+  )
+
+  fakepath <- "/fake_path/active-fires_S_lm.RDS"
+  expect_warning(get_file_biome(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_biome(fakepath),
       expected = NA_character_
     )
   )
