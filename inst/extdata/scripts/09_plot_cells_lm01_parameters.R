@@ -110,7 +110,7 @@ rsquared_lm12_tb <-
   tidyr::unnest(lm12, names_sep = "_") |>
   dplyr::mutate(
    pvalue_tb = purrr::map(
-      .x=  lm_12_model_param,
+      .x = lm_12_model_param,
       .f = get_pvalues_from_lm12_params,
       prefix = "lm12_"
     )
