@@ -26,23 +26,7 @@ stopifnot("Output directory not found!" = dir.exists(out_dir))
 plot_size_a5_ls <- get_paper_size(name = "A5", orientation = "ls")
 
 # Breaks used for ploting data.
-pvalue_breaks_tb <- tibble::tibble(
-  pbreaks = sort(c(-Inf, -1, -0.10, -0.05, -0.01, 0.01, 0.05, 0.10, 1, Inf)),
-  pcolors = scales::viridis_pal(option = "magma")(length(pbreaks)),
-  pnames = c(
-    NA,
-    "p >= -1.00",
-    "p >= -0.10",
-    "p >= -0.05",
-    "p >= -0.01",
-    "p >= 0.01",
-    "p >= 0.05",
-    "p >= 0.10",
-    "p >= 1.00",
-    NA
-  )
-)
-
+pvalue_breaks_tb <- get_pvalue_breaks() 
 
 
 #---- Script ----

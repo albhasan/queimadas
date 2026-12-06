@@ -112,39 +112,34 @@ classify_pvalues <- function(dat_tb, breaks_tb, pvalue_col) {
 }
 
 
-#' #' Prepare data for pvalue plots
-#' #'
-#' #' @description
-#' #' Prepare the given data for plotting their p-values.
-#' #'
-#' #' @param plot_data a tibble.
-#' #' @param breaks_tb a tibble representing p-value intervals.
-#' #'
-#' #' @return a tibble; plot_data with additional columns.
-#' #'
-#' #' @export
-#' #'
-#' get_plot_data_pvalue <- function(plot_data, breaks_tb) {
-#'   lm01_rsqr_adj <- pinterval <- NULL
-#'   stopifnot(
-#'     "Columns not found in breaks_tb!" =
-#'     all(c("pbreaks", "pcolors", "pnames") %in% colnames(breaks_tb))
-#'   )
-#'   plot_data <-
-#'     plot_data |>
-#'     dplyr::mutate(
-#'       pinterval = purrr::map_chr(
-#'         .x = lm01_rsqr_adj,
-#'         .f = find_interval_name,
-#'         breaks = breaks_tb[["pbreaks"]],
-#'         bnames = breaks_tb[["pnames"]]
-#'       ),
-#'       pinterval = factor(
-#'         x = pinterval,
-#'         levels = breaks_tb[["pnames"]],
-#'         ordered = TRUE
-#'       ),
-#'       pcolor = breaks_tb[["pcolors"]][pinterval]
-#'     )
-#'   return(plot_data)
-#' }
+
+#' Get p-value breaks
+#'
+#' @description
+#' Get information about how to format pvalues, like break values, colors, and
+#' names to be used in plots.
+#'
+#' @return a tibble with 3 columns: pbreaks, pcolors, and pnames.
+#'
+#' @export
+#'
+get_pvalue_breaks <- function() {
+  pbreaks <- NULL
+  pvalue_breaks_tb <- tibble::tibble(
+    pbreaks = sort(c(-Inf, -1, -0.10, -0.05, -0.01, 0.01, 0.05, 0.10, 1, Inf)),
+    pcolors = scales::viridis_pal(option = "magma")(length(pbreaks)),
+    pnames = c(
+      NA,
+      "p >= -1.00",
+      "p >= -0.10",
+      "p >= -0.05",
+      "p >= -0.01",
+      "p >= 0.01",
+      "p >= 0.05",
+      "p >= 0.10",
+      "p >= 1.00",
+      NA
+    )
+  )
+  return(pvalue_breaks_tb)
+}
