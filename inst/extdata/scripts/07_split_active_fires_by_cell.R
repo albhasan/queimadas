@@ -28,7 +28,7 @@ rm(db_con)
 
 
 
-#---- Forecast using the queimadas approach ----
+#---- Split data by cell ----
 
 sat_char <- c(
   "AQUA_M-T",
