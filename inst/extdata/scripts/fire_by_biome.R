@@ -343,5 +343,5 @@ out_file <-
   )
 
 sat_lm_tb |>
-  dplyr::mutate(state = get_file_biome(rds_file)) |>
+  dplyr::mutate(biome = get_file_biome(rds_file)) |>
   saveRDS(file = out_file)
