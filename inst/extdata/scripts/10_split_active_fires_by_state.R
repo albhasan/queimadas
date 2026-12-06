@@ -87,8 +87,9 @@ state_tb <-
   dplyr::mutate(
     out_file = purrr::map2_chr(
       .x = data,
-      .y = path_row,
+      .y = estado,
       .f = function(data, estado, out_dir) {
+        # TODO: check if directory exists!
         out_file <- file.path(
           out_dir,
           "cell_ts",
