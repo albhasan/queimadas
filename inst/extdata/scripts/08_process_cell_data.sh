@@ -1,6 +1,6 @@
 #!/bin/bash
 ###############################################################################
-# PROCESS THE DATA OF EACH CELL. PLOT AND CREATE TABLES WITH REGRESSION PARAMETERS
+# PROCESS THE DATA OF EACH CELL.
 ###############################################################################
 
 SCRIPT=/home/alber/Documents/github/queimadas/inst/extdata/scripts/./fire_by_cell.R

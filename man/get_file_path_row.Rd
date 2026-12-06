@@ -2,7 +2,7 @@
 % Please edit documentation in R/util_queimadas.R
 \name{get_file_path_row}
 \alias{get_file_path_row}
-\title{Get the path and row in the file name}
+\title{Get the path and row in the given file name}
 \usage{
 get_file_path_row(file_path)
 }
