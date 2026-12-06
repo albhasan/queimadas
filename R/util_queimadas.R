@@ -273,7 +273,7 @@ get_queimadas_web_table_latex <- function(data_tb, tab_label, caption) {
 
 
 
-#' Get the path and row in the file name
+#' Get the path and row in the given file name
 #'
 #' @description
 #' Given a file path, return the path and row embedded in it.
@@ -291,10 +291,42 @@ get_file_path_row <- function(file_path) {
     basename() |>
     tools::file_path_sans_ext() |>
     stringr::str_match(
-      pattern = "[0-9]{3}_[0-9]{3}"
+      pattern = "_[0-9]{3}_[0-9]{3}"
     ) |>
-    as.character()
+    stringr::str_sub(start = 2L)
+  if(is.na(pr)) {
+    warning(sprintf("No path_row found in file's name %s", basename(file_path)))
+  }
   return(pr)
+}
+
+
+
+#' Get the state name abbrevaition in the given file name
+#'
+#' @description
+#' Given a file path, return the state abbreviation embedded in it.
+#'
+#' @param file_path a character(1). A path to a file (e.g.
+#' "active-fires_SP.RDS").
+#'
+#' @return a character(1). The path and row in the file name (e.g. "SP").
+#'
+#' @export
+#'
+get_file_state <- function(file_path) {
+  st <-
+    file_path |>
+    basename() |>
+    tools::file_path_sans_ext() |>
+    stringr::str_match(
+      pattern = "_[A-Z]{2}"
+    ) |>
+    stringr::str_sub(start = 2L)
+  if(is.na(st)) {
+    warning(sprintf("No state found in file's name %s", basename(file_path)))
+  }
+  return(st)
 }
 
 

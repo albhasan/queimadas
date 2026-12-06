@@ -43,8 +43,121 @@ test_that("get_queimadas_web_table_latex works", {
 })
 
 test_that("get_file_path_row works", {
-  #TODO:
+ 
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_224_065_lm.RDS"
+  expect_equal(
+    object = get_file_path_row(realpath),
+    expected = "224_065"
+  )
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_224_065.RDS"
+  expect_equal(
+    object = get_file_path_row(realpath),
+    expected = "224_065"
+  )
+
+  fakepath <- "/fake_path/active-fires_224_065_lm.RDS"
+  expect_equal(
+    object = get_file_path_row(fakepath),
+    expected = "224_065"
+  )
+
+  fakepath <- "/fake_path/active-fires_2240_0650lm.RDS"
+  expect_warning(get_file_path_row(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_path_row(fakepath),
+      expected = NA_character_
+    )
+  )
+
+  fakepath <- "/fake_path/active-fires_XXX_XXX_lm.RDS"
+  expect_warning(get_file_path_row(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_path_row(fakepath),
+      expected = NA_character_
+    )
+  )
+
+  fakepath <- "/fake_path/active-fires_lm.RDS"
+  expect_warning(get_file_path_row(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_path_row(fakepath),
+      expected = NA_character_
+    )
+  )
+
+  fakepath <- "/fake_path/active-fires_NA_lm.RDS"
+  expect_warning(get_file_path_row(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_path_row(fakepath),
+      expected = NA_character_
+    )
+  )
+
 })
+
+
+
+test_that("get_file_state works", {
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_SP_lm.RDS"
+  expect_equal(
+    object = get_file_state(realpath),
+    expected = "SP"
+  )
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_SP.RDS"
+  expect_equal(
+    object = get_file_state(realpath),
+    expected = "SP"
+  )
+
+  realpath <- "/mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s11/cell_lm/active-fires_224_065_lm.RDS"
+  expect_warning(get_file_state(realpath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_state(realpath),
+      expected = NA_character_
+    )
+  )
+
+  # NOTE: Fake state don't raise a warning.
+  fakepath <- "/fake_path/active-fires_NA_lm.RDS"
+  expect_equal(
+    object = get_file_state(fakepath),
+    expected = "NA"
+  )
+
+  # NOTE: Double state only returns the first one.
+  fakepath <- "/fake_path/active-fires_SP_AM_lm.RDS"
+  expect_equal(
+    object = get_file_state(fakepath),
+    expected = "SP"
+  )
+
+  # NOTE: Funtiosn return only first two letter of state's name.
+  fakepath <- "/fake_path/active-fires_SPX_lm.RDS"
+  expect_equal(
+    object = get_file_state(fakepath),
+    expected = "SP"
+  )
+
+  fakepath <- "/fake_path/active-fires_S_lm.RDS"
+  expect_warning(get_file_state(fakepath))
+  suppressWarnings(
+    expect_equal(
+      object = get_file_state(fakepath),
+      expected = NA_character_
+    )
+  )
+
+})
+
+
 
 test_that("ymv2yrmc works", {
 
