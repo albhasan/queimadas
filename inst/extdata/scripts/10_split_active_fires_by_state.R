@@ -58,7 +58,7 @@ sat_tb <-
 stopifnot("Invalid number of columns!" = ncol(sat_tb) == 2)
 
 
-# TODO: Use states abbreviations instead of names.
+# Use states abbreviations instead of names.
 brstate_tb <-
   queimadas::brstate_tb |>
   dplyr::select(abbrev_state, estado = name_state) |>

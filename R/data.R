@@ -38,16 +38,32 @@
 #'
 #' Brazilian biomes (2025) as vectors (`sf` object).
 #'
-#' @format ## `brstate_sf`
+#' @format ## `biomes_sf`
 #' A data frame with 27 rows and 5 columns:
 #' \describe{
 #'   \item{code_biome}{Biome ID}
+#'   \item{abbrev_biome}{Additional biome ID}
 #'   \item{name_biome}{Biome name}
 #'   \item{year}{Year of the vectors.}
 #'   \item{geometry}{Column with vector data}
 #' }
 #' @source <https://cran.r-project.org/package=geobr>
 "biomes_sf"
+
+
+
+#' Metadata from Brazilian biomes
+#'
+#' Metadata from Brazilian biomes (2025).
+#'
+#' @format ## `biomes_tb`
+#' A data frame with 27 rows and 5 columns:
+#' \describe{
+#'   \item{abbrev_biome}{Biome ID}
+#'   \item{name_biome}{Biome name}
+#' }
+#' @source <https://cran.r-project.org/package=geobr>
+"biomes_tb"
 
 
 

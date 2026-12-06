@@ -29,7 +29,32 @@ biomes_sf <-
   geobr::read_biomes(
     year = geobr_year,
     simplified = TRUE
-  )
+  ) 
+
+biomes_tb <-
+  tibble::tribble(
+    ~abbrev_biome, ~name_biome, 
+    "AA", "Amazônia",
+    "CA", "Caatinga",
+    "CO", "Cerrado",
+    "MC", "Mata Atlântica",
+    "PP", "Pampa",
+    "PL", "Pantanal"
+)
+
+stopifnot(
+  "Inconsistent biome names detected!" = 
+  all(biomes_tb[["name_biome"]] %in% biomes_sf[["name_biome"]]) &&
+    all(biomes_sf[["name_biome"]] %in% biomes_tb[["name_biome"]])
+)
+
+biomes_sf <-
+  biomes_sf |>
+  dplyr::left_join(
+    y = biomes_tb,
+    by = "name_biome"
+  ) |>
+  dplyr::select(code_biome, abbrev_biome, name_biome, year)
 
 grid_gpk <- path.expand(
   "~/Documents/github/queimadas/inst/extdata/data/grade_tm_util.gpkg"
@@ -40,7 +65,12 @@ grid_sf <-
   grid_gpk |>
   sf::read_sf()
 
-usethis::use_data(biomes_sf, brstate_sf, brstate_tb, grid_sf, overwrite = TRUE)
+usethis::use_data(
+  biomes_sf, biomes_tb,
+  brstate_sf, brstate_tb,
+  grid_sf,
+  overwrite = TRUE
+)
 
 
 

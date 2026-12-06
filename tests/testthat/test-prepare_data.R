@@ -58,3 +58,7 @@ test_that("get_brazil_year_month_state works", {
   # TODO:
   # NOTE: This test would required a db connection. The actual DB is large.
 })
+test_that("get_brazil_year_month_biome works", {
+  # TODO:
+  # NOTE: This test would required a db connection. The actual DB is large.
+})
