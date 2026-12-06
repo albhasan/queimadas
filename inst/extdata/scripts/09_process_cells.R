@@ -20,7 +20,6 @@ grid_gpkg <-
 stopifnot("Grid geopackages file not found!" = file.exists(grid_gpkg))
 
 out_dir <- "/home/alber/Documents/github/slides/queimadas/slides/figures_R/s09"
-
 stopifnot("Output directory not found!" = dir.exists(out_dir))
 
 plot_size_a5_ls <- get_paper_size(name = "A5", orientation = "ls")
