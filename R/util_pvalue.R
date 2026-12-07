@@ -77,7 +77,7 @@ get_pvalues_from_lm01_params <- function(m_params, prefix) {
 #' Given a data frame with a column with p.values, classify them into
 #' categories.
 #'
-#' @param dat_tb a tiblbe with a column with p.values.
+#' @param dat_tb a tibble with a column with p.values.
 #' @param breaks_tb a tibble with the p.value categories.
 #' @param pvalue_col a column with p.values in `dat_tb`.
 #'
@@ -130,14 +130,14 @@ get_pvalue_breaks <- function() {
     pcolors = scales::viridis_pal(option = "magma")(length(pbreaks)),
     pnames = c(
       NA,
-      "p >= -1.00",
-      "p >= -0.10",
-      "p >= -0.05",
-      "p >= -0.01",
-      "p >= 0.01",
-      "p >= 0.05",
-      "p >= 0.10",
-      "p >= 1.00",
+      "-1    <= p < -0.10",   # "p >= -1.00", 
+      "-0.10 <= p < -0.05",   # "p >= -0.10", 
+      "-0.05 <= p < -0.01",   # "p >= -0.05", 
+      "-0.01 <= p <  0.01",   # "p >= -0.01", 
+      " 0.01 <= p <  0.05",   # "p >= 0.01",  
+      " 0.05 <= p <  0.10",   # "p >= 0.05",  
+      " 0.10 <= p <  1.00",   # "p >= 0.10",  
+      "p >= 1.00",            # "p >= 1.00",  
       NA
     )
   )

@@ -21,3 +21,23 @@ test_that("get_pvalue_breaks works", {
     expected = 2
   )
 })
+
+test_that("classify_pvalues works", {
+
+  n_pvalues <- 15
+  dat_tb <- tibble::tibble(pvalue = rnorm(n_pvalues))
+  breaks_tb <- get_pvalue_breaks()
+
+  obj <-
+    classify_pvalues(
+      dat_tb = dat_tb,
+      breaks_tb = breaks_tb,
+      pvalue_col = pvalue
+    )
+
+  expect_equal(
+    obj = dim(obj),
+    expected = c(15, 3)
+  )
+
+})

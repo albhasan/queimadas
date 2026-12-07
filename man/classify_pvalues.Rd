@@ -7,7 +7,7 @@
 classify_pvalues(dat_tb, breaks_tb, pvalue_col)
 }
 \arguments{
-\item{dat_tb}{a tiblbe with a column with p.values.}
+\item{dat_tb}{a tibble with a column with p.values.}
 
 \item{breaks_tb}{a tibble with the p.value categories.}
 
