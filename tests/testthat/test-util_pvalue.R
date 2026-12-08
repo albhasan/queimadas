@@ -37,7 +37,21 @@ test_that("classify_pvalues works", {
 
   expect_equal(
     obj = dim(obj),
-    expected = c(15, 3)
+    expected = c(n_pvalues, 3)
+  )
+
+  expect_equal(
+    obj = obj[["pvalue"]],
+    expected = dat_tb[["pvalue"]]
+  )
+
+  obj_intervals <- obj[["pinterval"]]
+  obj_intervals <- sort(unique(as.character(obj_intervals)))
+  exp_intervals <- breaks_tb[["pnames"]]
+  ext_intervals <- sort(unique(as.character(exp_intervals)))
+
+  expect_true(
+    all(obj_intervals %in% ext_intervals)
   )
 
 })

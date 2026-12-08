@@ -18,7 +18,28 @@ test_that("get_base_file_name works", {
 })
 
 test_that("find_interval_name works", {
-  #TODO:
+  b_tb <- get_pvalue_breaks()
+  x <- b_tb[["pbreaks"]]
+  breaks <- b_tb[["pbreaks"]]
+  bnames <- b_tb[["pnames"]]
+  res <- find_interval_name(x, breaks, bnames)
+
+  expect_equal(
+    object = length(res),
+    expected = length(x)
+  )
+  expect_equal(
+    object = res,
+    expected = bnames
+  )
+
+  x <- rnorm(17)
+  res <- find_interval_name(x, breaks, bnames)
+  expect_equal(
+    object = length(res),
+    expected = length(x)
+  )
+
 })
 
 test_that("is_made_of_na works", {

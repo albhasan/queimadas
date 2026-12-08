@@ -95,7 +95,6 @@ classify_pvalues <- function(dat_tb, breaks_tb, pvalue_col) {
     dat_tb |>
     dplyr::mutate(
       pinterval = purrr::map_chr(
-        #.x = {{pvalue_col}},
         .x = {{pvalue_col}},
         .f = find_interval_name,
         breaks = breaks_tb[["pbreaks"]],

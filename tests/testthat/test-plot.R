@@ -50,3 +50,13 @@ test_that("get_base_map works", {
 test_that("get_base_map works", {
   #TODO:
 })
+
+test_that("get_plot_lm_pvalues_grid works", {
+  #TODO:
+})
+
+test_that("get_plot_lm_pvalues_hist works", {
+  # cell_data <- cell_224_065
+  # get_plot_lm_pvalues_hist(data_sf, breaks_tb, var_pvalue)
+
+})
