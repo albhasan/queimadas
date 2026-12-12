@@ -29,7 +29,7 @@ biomes_sf <-
   geobr::read_biomes(
     year = geobr_year,
     simplified = TRUE
-  ) 
+  )
 
 biomes_tb <-
   tibble::tribble(
@@ -64,6 +64,24 @@ stopifnot("Grid geopackage not found!" = file.exists(grid_gpk))
 grid_sf <-
   grid_gpk |>
   sf::read_sf()
+
+biomes_sf <-
+  biomes_sf |>
+  sf::st_transform(crs = sf::st_crs(grid_sf))
+
+# Get the grid's path & rows covering Brazil.
+path_row_br <-
+  grid_sf |>
+  sf::st_intersection(y = biomes_sf) |>
+  sf::st_drop_geometry() |>
+  dplyr::pull(path_row) |>
+  unique() |>
+  sort()
+# Filter the grid.
+grid_sf <-
+  grid_sf |>
+  dplyr::filter(path_row %in% path_row_br)
+rm(path_row_br)
 
 usethis::use_data(
   biomes_sf, biomes_tb,
