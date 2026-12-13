@@ -36,7 +36,8 @@ get_brazil <- function(db_con, table_name) {
 #'
 #' @description
 #' Get data from the database coresponding to Brazil, excluding industrial
-#' areas, aggregated by year and month.
+#' areas, aggregated by year and month. Also, data from NPP-375 is split into
+#' AM and PM.
 #'
 #' @param db_con a conection to a data base of queimadas.
 #' @param table_name name of the table in the data base.
@@ -156,7 +157,8 @@ get_sat_pairs <- function(data_tb, satellites) {
 #'
 #' @description
 #' Get data from the database coresponding to Brazil, excluding industrial
-#' areas, aggregated by year, month and grid cell.
+#' areas, aggregated by year, month and grid cell. Also, data from NPP-375 is
+#' split into AM and PM.
 #'
 #' @param db_con a conection to a data base of queimadas.
 #' @param table_name name of the table in the data base.
@@ -200,7 +202,8 @@ get_brazil_year_month_cell <- function(db_con, table_name) {
 #'
 #' @description
 #' Get data from the database coresponding to Brazil, excluding industrial
-#' areas, aggregated by year, month and state.
+#' areas, aggregated by year, month and state. Also, data from NPP-375 is split
+#' into AM and PM.
 #'
 #' @param db_con a conection to a data base of queimadas.
 #' @param table_name name of the table in the data base.
@@ -244,7 +247,8 @@ get_brazil_year_month_state <- function(db_con, table_name) {
 #'
 #' @description
 #' Get data from the database coresponding to Brazil, excluding industrial
-#' areas, aggregated by year, month and biome.
+#' areas, aggregated by year, month and biome. Also, data from NPP-375 is split
+#' into AM and PM.
 #'
 #' @param db_con a conection to a data base of queimadas.
 #' @param table_name name of the table in the data base.
