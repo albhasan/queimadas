@@ -8,26 +8,6 @@
 # ./fire_by_biome.R
 # -f /mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s13/cell_ts/active-fires_AA.RDS
 # -o /mnt/data/data_alber/data/shared/treeslabhpz840/figures_R/s14/cell_lm
-#------------------------------------------------------------------------------
-# Object sat_lm_tb
-# satelite_x name of a reference satellite.
-# satelite_y name of a reference satellite.
-# x_df observations of saetllite_x.
-# y_df observations of satellite_y.
-# overlap_ts observations with the same period in x_df and y_df.
-# lm_01_models object(lm) resulting from adjusting a model.
-# lm_01_data data in the object(lm) used to adjust the model.
-# rsquared_01 list of data frames with the rsquared of each of the lm01 models.
-# lm_01_model_param list of data frames with the regression paramaeters.
-# n_models_01 number of valid adjusted models.
-# forecast_01_df list of data frames with the forecasts of satellite y using the model and the data of satellite_x.
-# lm_12_models
-# lm_12_data
-# rsquared_12
-# lm_12_model_param
-# n_models_12
-# forecast_12_df
-# forescast_df
 ###############################################################################
 
 suppressMessages(require(dplyr))
