@@ -1,3 +1,6 @@
+###############################################################################
+# MERGE THE DATABASES OF EACH SPATIAL (GRID'S CELLS) DIVISION INTO ONE.
+###############################################################################
 library(DBI)
 library(dplyr)
 library(purrr)

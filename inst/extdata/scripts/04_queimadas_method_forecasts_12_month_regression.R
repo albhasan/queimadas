@@ -1,3 +1,10 @@
+###############################################################################
+# USE THE QUEIMADAS METHOD FOR THE WHOLE BRAZIL.
+# Fit a regression model y ~ x where x & y are monthly-aggregated active fire 
+# observations. Using the fitted model, we can estimate the approximated value
+# of y for the time span where x has observations but y doesn't.
+###############################################################################
+
 library(broom)
 library(dplyr)
 library(ggplot2)
@@ -68,6 +75,7 @@ sat_tb <-
 
 stopifnot("Invalid number of columns!" = ncol(sat_tb) == 2)
 
+# Get a tibble with the combinatory of satellites and their data sets.
 sat_tb <-
   sat_tb |>
   # Get x & y data.
@@ -95,6 +103,7 @@ sat_tb <-
   dplyr::filter(overlap_ts > 0) |>
   dplyr::select(-overlap_ts)
 
+# Fit a model using 12-months of observations.
 sat_12_tb <-
   sat_tb |>
   # Fit a linear model using overlapping x & y data.
@@ -160,6 +169,25 @@ sat_12_tb <-
     )
   )
 
+# NOTE: Extract some test some data.
+if (FAlSE) {
+  test <-
+    sat_12_tb |>
+    dplyr::filter(
+      satelite_x == "AQUA_M-T",
+      satelite_y == "NOAA-20"
+    )
+  readr::write_csv(x = test[["x_df"]][[1]], file = "~/Downloads/test_x_lm12.csv")
+  readr::write_csv(x = test[["y_df"]][[1]], file = "~/Downloads/test_y_lm12.csv")
+  rm(test)
+  #NOTE: This checks against a model fitted using spread sheet software.
+# >   test$forecast_12_df[[1]] |> filter(period %in% c("2019-01", "2023-05", "2025-12"))
+#      period      fit      lwr      upr
+# 199 2019-01 19796.17 14819.76 24772.59
+# 251 2023-05 28938.78 24111.63 33765.93
+# 282 2025-12 68122.40 63792.67 72452.13
+}
+
 sat_01_tb <-
   sat_tb |>
   # Fit a linear model using overlapping x & y data.
@@ -189,7 +217,6 @@ sat_01_tb <-
     # Get the fitted model data in a column.
     lm_01_data = purrr::map(
       .x = lm_data_month,
-      #.f = function(data_ls, data_names) {
       .f = function(data_ls) {
         data_tb_ls <-
           lapply(
@@ -263,6 +290,26 @@ sat_01_tb <-
     )
   )
 
+# NOTE: Extract some test some data.
+if (FAlSE) {
+  test <-
+    sat_01_tb |>
+    dplyr::filter(
+      satelite_x == "AQUA_M-T",
+      satelite_y == "NOAA-20"
+    )
+  readr::write_csv(x = test[["x_df"]][[1]], file = "~/Downloads/test_x_lm01.csv")
+  readr::write_csv(x = test[["y_df"]][[1]], file = "~/Downloads/test_y_lm01.csv")
+  rm(test)
+  #NOTE: This checks against a model fitted using spread sheet software.
+  # > test$forecast_01_df[[1]] |> filter(period %in% c("2019-08", "2022-08", "2025-08"))
+  #    period     n  m      fit       lwr      upr
+  # 1 2019-08 51935 08 360042.7 322937.06 397148.3
+  # 2 2022-08 47507 08 327338.1 292890.08 361786.1
+  # 3 2025-08 18451 08 112734.5  44565.19 180903.9
+}
+
+
 sat_12_01_diff <-
   sat_01_tb |>
   dplyr::left_join(sat_12_tb, by = c("satelite_x", "satelite_y")) |>
@@ -335,7 +382,7 @@ for (i in seq_len(nrow(sat_12_tb))) {
     "figures",
     paste0("plot_queimadas_lm_12_", sat_y, "_along_", sat_x, ".png")
   )
-  logger::log_info("Saving linear model plot to file: ", basename(plot_file))
+  logger::log_info("Saving linear model plot to file: ", plot_file)
   ggplot2::ggsave(
     filename = plot_file,
     plot = p,
@@ -367,7 +414,7 @@ for (i in seq_len(nrow(sat_01_tb))) {
   }
   logger::log_info(
     "Saving linear model 01 plot to file: ",
-    basename(plot_file)
+    plot_file
   )
   ggplot2::ggsave(
     filename = plot_file,
@@ -727,11 +774,5 @@ for (i in seq_len(nrow(sat_tb))) {
     units = plot_size_a5_ls[["units"]]
   )
 }
-
-# NOTE: Regression curve by region?
-
-# DONE: Liana olhar segmented regression analysis, modified mamn-kentall,
-# sem slope, loeless regression. I didn't do this, instead I estimated breaks
-# using BFAST.
 
 logger::log_info("Finished!")

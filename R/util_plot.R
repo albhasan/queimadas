@@ -41,6 +41,8 @@ sp_join_month <- function(lm01_tb, grid_sf) {
   return(plot_tb)
 }
 
+
+
 #' Write a plot to disc
 #'
 #' @description
@@ -85,445 +87,6 @@ get_plot_fname <- function(out_dir, sat_x, sat_sep, sat_y, suffix) {
       paste(sat_x, "xy", sat_y, suffix, sep = "_")
     )
   return(out_file)
-}
-
-
-
-#' Save plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm12_rsqr A plot of the r-squared value of the linear model 
-#' adjustd using 12-month samples, independent of the year.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm12_rsqr <- function(plot_lm12_rsqr, satelite_x, satelite_y,
-                                plot_size, out_dir) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = "plot_lm12_rsqr.png"
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm12_rsqr,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Save grid plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm12_pvalue_intercept_grid a plot of the r-squared value of the
-#' linear model adjustd using 12-month samples, independent of the year.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm12_pvalue_intercept_grid <- function(
-  plot_lm12_pvalue_intercept_grid, satelite_x, satelite_y, plot_size, out_dir
-) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = "plot_lm12_pvalue_intercept_grid.png"
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm12_pvalue_intercept_grid,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Save histogram to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm12_pvalue_intercept_hist a plot of the r-squared value of the
-#' linear model adjustd using 12-month samples, independent of the year.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm12_pvalue_intercept_hist <- function(
-  plot_lm12_pvalue_intercept_hist, satelite_x, satelite_y, plot_size, out_dir
-) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = "plot_lm12_pvalue_intercept_hist.png"
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm12_pvalue_intercept_hist,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-
-
-
-#' Save grid plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm12_pvalue_slope_grid a plot of the r-squared value of the
-#' linear model adjustd using 12-month samples, independent of the year.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm12_pvalue_slope_grid <- function(plot_lm12_pvalue_slope_grid,
-                                             satelite_x, satelite_y,
-                                             plot_size, out_dir) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = "plot_lm12_pvalue_slope_grid.png"
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm12_pvalue_slope_grid,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Save histogram to file
-#'
-#' @description
-#' Utilitary function. Write the given histogram to disc.
-#'
-#' @param plot_lm12_pvalue_slope_hist a plot of the r-squared value of the
-#' linear model adjustd using 12-month samples, independent of the year.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm12_pvalue_slope_hist <- function(plot_lm12_pvalue_slope_hist,
-                                             satelite_x, satelite_y,
-                                             plot_size, out_dir) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = "plot_lm12_pvalue_slope_hist.png"
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm12_pvalue_slope_hist,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Write the plot of the rsqaure of a linear model
-#'
-#' @description
-#' Utilitary function meant to be call from `save_plot_lm01_rsqr`.
-#'
-#' @param plot_lm01_rsqr_tb a tibble with two columns, one for the month and
-#' another with `ggplot2` objects.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a tibble, `plot_lm01_rsqr_tb` with an additional column
-#' (`path_plot_lm01_rsqr`).
-#'
-#' @export
-#'
-save_plot_lm01_rsqr <- function(plot_lm01_rsqr_tb, satelite_x, satelite_y,
-                                plot_size, out_dir) {
-  stopifnot("Tibble expected!" = inherits(x = plot_lm01_rsqr_tb, what = "tbl"))
-  lm01_month <- plot_lm01_rsqr <- NULL
-  res <- 
-    plot_lm01_rsqr_tb |>
-    dplyr::mutate(
-      path_plot_lm01_rsqr = purrr::pmap_chr(
-        .l = list(plot_lm01_rsqr, lm01_month),
-        .f = save_plot_lm01_rsqr_util,
-        satelite_x = satelite_x,
-        satelite_y = satelite_y,
-        plot_size = plot_size,
-        out_dir = out_dir
-      )
-    )
-  return(res)
-}
-
-
-
-#' Write the plot of the rsquared of a linear model
-#'
-#' @description
-#' Utilitary function meant to be call from `save_plot_lm01_rsqr`.
-#'
-#' @param plot_lm01_rsqr a `ggplot2` object. Plot of the r-squared of a monthly
-#' regression.
-#' @param lm01_month a character(1). Month identifier.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). Path to a PNG file.
-#'
-save_plot_lm01_rsqr_util <- function(plot_lm01_rsqr, lm01_month,
-                                     satelite_x, satelite_y,
-                                     plot_size, out_dir) {
-  out_file <-
-    file.path(
-      out_dir,
-      paste0(
-        paste(satelite_x, "xy", satelite_y,
-            "plot_lm01_rsqr", lm01_month, sep = "_"),
-        ".png"
-      )
-    )
-  stopifnot("Tibble expected!" = inherits(x = plot_lm01_rsqr, what = "ggplot"))
-  new_file <-
-    write_plot(
-    aplot = plot_lm01_rsqr,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Save grid plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm01_pvalue_grid_tb a tibble with the plots of the p.values
-#' (intercept and slope) for each month.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm01_pvalue_intercept_grid <- function(plot_lm01_pvalue_grid_tb,
-                                                 satelite_x, satelite_y,
-                                                 plot_size, out_dir) {
-  lm01_month <- plot_lm01_pvalue_intercept <- NULL
-  plot_lm01_pvalue_intercept_grid <- NULL
-  res <-
-    plot_lm01_pvalue_grid_tb |>
-    dplyr::mutate(
-      path_plot_lm01_pvalue_intercept_grid = purrr::pmap_chr(
-        #TODO: Update this column name to indicate it is a grid plot.
-        #.l = list(plot_lm01_pvalue_intercept_grid, lm01_month),
-        .l = list(plot_lm01_pvalue_intercept, lm01_month),
-        .f = save_plot_lm01_pvalue_intercept_grid_util,
-        satelite_x = satelite_x,
-        satelite_y = satelite_y,
-        plot_size = plot_size,
-        out_dir = out_dir
-      )
-    )
-  return(res)
-}
-
-
-
-#' Save grid plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm01_pvalue_intercept_grid A plot of the pvalue value of the
-#' intercept  of the 12-month adjusted linear model.
-#' @param lm01_month a character(1). Month of the linear model in the plot.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-save_plot_lm01_pvalue_intercept_grid_util <- function(
-  plot_lm01_pvalue_intercept_grid, lm01_month, satelite_x, satelite_y,
-  plot_size, out_dir
-) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = paste("plot_lm01", lm01_month, "pvalue_intercept_grid.png",
-        sep = "_")
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm01_pvalue_intercept_grid,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
-}
-
-
-
-#' Save plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm01_pvalue_grid_tb a tibble with the plots of the p.values
-#' (intercept and slope) for each month.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-#' @export
-#'
-save_plot_lm01_pvalue_slope_grid <- function(plot_lm01_pvalue_grid_tb,
-                                             satelite_x, satelite_y,
-                                             plot_size, out_dir) {
-  lm01_month <- NULL
-  plot_lm01_pvalue_slope <- NULL
-  #plot_lm01_pvalue_slope_grid <- NULL
-  res <-
-    plot_lm01_pvalue_grid_tb |>
-    dplyr::mutate(
-      path_plot_lm01_pvalue_slope = purrr::pmap_chr(
-        #TODO: Update this column name to indicate it is a grid plot.
-        #.l = list(plot_lm01_pvalue_slope_grid, lm01_month),
-        .l = list(plot_lm01_pvalue_slope, lm01_month),
-        .f = save_plot_lm01_pvalue_slope_grid_util,
-        satelite_x = satelite_x,
-        satelite_y = satelite_y,
-        plot_size = plot_size,
-        out_dir = out_dir
-      )
-    )
-  return(res)
-}
-
-
-
-#' Save plot to file
-#'
-#' @description
-#' Utilitary function. Write the given plot to disc.
-#'
-#' @param plot_lm01_pvalue_slope A plot of the pvalue value of the
-#' slope  of the 12-month adjusted linear model.
-#' @param lm01_month a character(1). Month of the linear model in the plot.
-#' @param satelite_x,satelite_y a character(1). Names of the observation
-#' satelites used for the regression `y ~ x`.
-#' @param plot_size a list made of the width, height, and units (e.g. cms) of
-#' the desired plot. 
-#' @param out_dir a character(1). Path to a directory.
-#'
-#' @return a character(1). A path to a PNG file.
-#'
-save_plot_lm01_pvalue_slope_grid_util <- function(plot_lm01_pvalue_slope,
-                                                  lm01_month,
-                                                  satelite_x, satelite_y,
-                                                  plot_size, out_dir) {
-  out_file <-
-    get_plot_fname(
-      out_dir = out_dir,
-      sat_x = satelite_x,
-      sat_sep <- "xy",
-      sat_y = satelite_y,
-      suffix = paste("plot_lm01", lm01_month, "pvalue_slope.png",
-        sep = "_")
-    )
-  new_file <-
-    write_plot(
-    aplot = plot_lm01_pvalue_slope,
-    out_file = out_file,
-    plot_size = plot_size
-  )
-  return(new_file)
 }
 
 
@@ -745,12 +308,10 @@ get_plot_forecast <- function(forecast_tb) {
 save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
                                out_dir_tables) {
   path_row <- overlap_ts <- plot_lm12_data <- plot_lm01_data <- has_data <- NULL
-
   lm12_ts <-
     plot_tb |>
     dplyr::select(path_row, overlap_ts, plot_lm12_data) |>
     tidyr::unnest(plot_lm12_data)
-
   # Write to disc as CSVs lm12_ts
   forecast_lm12_ts_file <-
     get_plot_fname(
@@ -760,23 +321,19 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
       sat_y = satelite_y,
       suffix = "forecast_lm12_ts"
     )
-
   forecast_lm12_ts_file_ymv <- paste0(forecast_lm12_ts_file, ".csv")
   readr::write_csv(
     x = lm12_ts,
     file =  forecast_lm12_ts_file_ymv
   )
-
 # Write lm12_ts using queimadas style.
   lm12_ts_web <-
     get_queimadas_web_table2(fc_ts = lm12_ts)
-
   forecast_lm12_ts_file_yrmc <-paste0(forecast_lm12_ts_file, "_web.csv")
   readr::write_csv(
     x = lm12_ts_web,
     file = forecast_lm12_ts_file_yrmc
   )
-
   lm01_ts <-
     plot_tb |>
     dplyr::select(path_row, overlap_ts, plot_lm01_data) |>
@@ -789,7 +346,6 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
     dplyr::filter(has_data == TRUE) |>
     dplyr::select(-has_data) |>
     tidyr::unnest(plot_lm01_data)
-
   forecast_lm01_ts_file <-
       get_plot_fname(
       out_dir = out_dir_tables,
@@ -798,17 +354,14 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
       sat_y = satelite_y,
       suffix = "forecast_lm01_ts"
     )
-
   forecast_lm01_ts_file_ymv <- paste0(forecast_lm01_ts_file, ".csv")
   readr::write_csv(
     x = lm01_ts,
     file = forecast_lm01_ts_file_ymv
   )
-
   # Write lm01_ts using queimadas style.
   lm01_ts_web <-
     get_queimadas_web_table2(fc_ts = lm01_ts)
-
   forecast_lm01_ts_file_yrmc <- NA
   if (length(lm01_ts_web) == 1 && is.na(lm01_ts_web) == FALSE) {
     forecast_lm01_ts_file_yrmc <- paste0(forecast_lm01_ts_file, "_web.csv")
@@ -817,7 +370,6 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
       file = forecast_lm01_ts_file_yrmc
     )
   }
-
   return(
     tibble::tibble(
       forecast_lm12_ts_file_ymv  = forecast_lm12_ts_file_ymv,
@@ -848,7 +400,6 @@ save_forecast_data <- function(satelite_x, satelite_y, plot_tb,
 save_forecast_plot <- function(satelite_x, satelite_y, plot_tb,
                                out_dir_figures) {
   path_row <- plot_lm12_ts <- plot_lm01_ts <- has_plot <- plot_lm12_ts <- NULL
-
   lm12_plot <-
     plot_tb |>
     dplyr::select(path_row, plot_lm12_ts) |>
@@ -873,7 +424,6 @@ save_forecast_plot <- function(satelite_x, satelite_y, plot_tb,
         }
       )
     )
-
   lm01_plot <-
     plot_tb |>
     dplyr::select(path_row, plot_lm01_ts) |>
@@ -907,13 +457,654 @@ save_forecast_plot <- function(satelite_x, satelite_y, plot_tb,
         }
       )
     )
-
   res <-
     dplyr::left_join(
       x = lm12_plot,
       y = lm01_plot,
       by = dplyr::join_by(path_row)
     )
-
   return(res)
 }
+
+
+
+#' Save plot to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm12_rsqr A plot of the r-squared value of the linear model 
+#' adjustd using 12-month samples, independent of the year.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+#' @export
+#'
+save_plot_lm12_rsquared <- function(plot_lm12_rsqr, satelite_x, satelite_y,
+                                plot_size, out_dir) {
+  stop("DEPRECATED")
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_rsqr.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_rsqr,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_rsquared
+#'
+#' @param plot_lm12_rsqr_hist A plot of the histogram of the classified
+#' r-squared values.
+#'
+save_plot_lm12_rsquared_hist <- function(plot_lm12_rsqr_hist, satelite_x,
+                                     satelite_y,
+                                     plot_size, out_dir) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_rsqr_hist.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_rsqr_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save grid plot to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm12_pvalue_intercept_grid a plot of the r-squared value of the
+#' linear model adjustd using 12-month samples, independent of the year.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+#' @export
+#'
+save_plot_lm12_pvalue_intercept_grid <- function(
+  plot_lm12_pvalue_intercept_grid, satelite_x, satelite_y, plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_pvalue_intercept_grid.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_pvalue_intercept_grid,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save histogram to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm12_pvalue_intercept_hist a plot of the r-squared value of the
+#' linear model adjustd using 12-month samples, independent of the year.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+#' @export
+#'
+save_plot_lm12_pvalue_intercept_histogram <- function(
+  plot_lm12_pvalue_intercept_hist, satelite_x, satelite_y, plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_pvalue_intercept_hist.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_pvalue_intercept_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_pvalue_intercept_histogram
+#'
+#' @param plot_lm01_pvalue_intercept_hist a plot of the r-squared value of the
+#' linear model adjustd using monthly samples, independent of the year.
+#' @param lm01_month a character(1). Month of the linear model in the plot.
+#'
+save_plot_lm01_pvalue_intercept_histogram <- function(
+  plot_lm01_pvalue_intercept_hist, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = paste("plot_lm01", lm01_month, "pvalue_intercept_hist.png", sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_pvalue_intercept_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save grid plot to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm12_pvalue_slope_grid a plot of the r-squared value of the
+#' linear model adjustd using 12-month samples, independent of the year.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+#' @export
+#'
+save_plot_lm12_pvalue_slope_grid <- function(plot_lm12_pvalue_slope_grid,
+                                             satelite_x, satelite_y,
+                                             plot_size, out_dir) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_pvalue_slope_grid.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_pvalue_slope_grid,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save histogram to file
+#'
+#' @description
+#' Utilitary function. Write the given histogram to disc.
+#'
+#' @param plot_lm12_pvalue_slope_hist a plot of the
+#' r-squared value of the linear model adjustd using 12-month samples,
+#' independent of the year.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+#' @export
+#'
+save_plot_lm12_pvalue_slope_histogram <- function(plot_lm12_pvalue_slope_hist,
+                                             satelite_x, satelite_y,
+                                             plot_size, out_dir) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_pvalue_slope_hist.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_pvalue_slope_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_pvalue_slope_histogram
+#'
+#' @param plot_lm01_pvalue_slope_hist a plot of the r-squared value of the
+#' linear model adjustd using monthly samples, independent of the year.
+#' @param lm01_month a character(1). Month identifier.
+#'
+save_plot_lm01_pvalue_slope_histogram <- function(
+  plot_lm01_pvalue_slope_hist, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      #suffix = "plot_lm01_pvalue_slope_hist.png"
+      suffix = paste("plot_lm01", lm01_month, "pvalue_slope_hist.png", sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_pvalue_slope_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Write the plot of the rsqaure of a linear model
+#'
+#' @description
+#' Utilitary function meant to be call from `save_plot_lm01_rsquared`.
+#'
+#' @param plot_lm01_rsqr_tb a tibble with two columns, one for the month and
+#' another with `ggplot2` objects.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a tibble, `plot_lm01_rsqr_tb` with an additional column
+#' (`path_plot_lm01_rsqr`).
+#'
+#' @export
+#'
+save_plot_lm01_rsqr <- function(plot_lm01_rsqr_tb, satelite_x, satelite_y,
+                                plot_size, out_dir) {
+  stop("DEPRECATED!")
+  stopifnot("Tibble expected!" = inherits(x = plot_lm01_rsqr_tb, what = "tbl"))
+  lm01_month <- plot_lm01_rsqr <- NULL
+  res <- 
+    plot_lm01_rsqr_tb |>
+    dplyr::mutate(
+      path_plot_lm01_rsqr = purrr::pmap_chr(
+        .l = list(plot_lm01_rsqr, lm01_month),
+        .f = save_plot_lm01_rsqr_util,
+        satelite_x = satelite_x,
+        satelite_y = satelite_y,
+        plot_size = plot_size,
+        out_dir = out_dir
+      )
+    )
+  return(res)
+}
+
+
+
+#' Write the plot of the rsquared of a linear model
+#'
+#' @description
+#' Utilitary function meant to be call from `save_plot_lm01_rsqr`.
+#'
+#' @param plot_lm01_rsqr a `ggplot2` object. Plot of the r-squared of a monthly
+#' regression.
+#' @param lm01_month a character(1). Month identifier.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). Path to a PNG file.
+#'
+save_plot_lm01_rsqr_util <- function(plot_lm01_rsqr, lm01_month,
+                                     satelite_x, satelite_y,
+                                     plot_size, out_dir) {
+  stop("DEPRECATED!") 
+  out_file <-
+    file.path(
+      out_dir,
+      paste0(
+        paste(satelite_x, "xy", satelite_y,
+            "plot_lm01_rsqr", lm01_month, sep = "_"),
+        ".png"
+      )
+    )
+  stopifnot("Tibble expected!" = inherits(x = plot_lm01_rsqr, what = "ggplot"))
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_rsqr,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save grid plot to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm01_pvalue_intercept_grid A plot of the pvalue value of the
+#' intercept  of the 12-month adjusted linear model.
+#' @param lm01_month a character(1). Month of the linear model in the plot.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+save_plot_lm01_pvalue_intercept_grid <- function(
+  plot_lm01_pvalue_intercept_grid, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = paste("plot_lm01", lm01_month, "pvalue_intercept_grid.png",
+        sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_pvalue_intercept_grid,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' Save plot to file
+#'
+#' @description
+#' Utilitary function. Write the given plot to disc.
+#'
+#' @param plot_lm01_pvalue_slope A plot of the pvalue value of the
+#' slope  of the 12-month adjusted linear model.
+#' @param lm01_month a character(1). Month of the linear model in the plot.
+#' @param satelite_x,satelite_y a character(1). Names of the observation
+#' satelites used for the regression `y ~ x`.
+#' @param plot_size a list made of the width, height, and units (e.g. cms) of
+#' the desired plot. 
+#' @param out_dir a character(1). Path to a directory.
+#'
+#' @return a character(1). A path to a PNG file.
+#'
+save_plot_lm01_pvalue_slope_grid <- function(
+  plot_lm01_pvalue_slope, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = paste("plot_lm01", lm01_month, "pvalue_slope.png", sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_pvalue_slope,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_rsquared
+#'
+#' @param plot_lm12_rsqr_grid A plot of the classified r-squared values on a
+#' grid.
+#'
+save_plot_lm12_rsquared_grid <- function(plot_lm12_rsqr_grid,satelite_x,
+                                     satelite_y, plot_size, out_dir) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = "plot_lm12_rsqr_grid.png"
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm12_rsqr_grid,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_rsquared
+#'
+#' @param plot_lm01_rsqr_grid A plot of the classified r-squared values on a
+#' grid.
+#' @param lm01_month a character(1). Month identifier.
+#'
+save_plot_lm01_rsquared_grid <- function(
+  #TODO: Is this an histogram or a grid?
+  plot_lm01_rsqr_grid, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      #suffix = "plot_lm01_rsqr_grid.png"
+      suffix = paste("plot_lm01", lm01_month, "rsqr_grid.png", sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_rsqr_grid,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+#' @rdname save_plot_lm12_rsquared
+#'
+#' @param plot_lm01_rsqr_hist A plot of the histogram of the classified
+#' r-squared values.
+#'
+save_plot_lm01_rsquared_hist <- function(
+  plot_lm01_rsqr_hist, lm01_month,
+  satelite_x, satelite_y,
+  plot_size, out_dir
+) {
+  out_file <-
+    get_plot_fname(
+      out_dir = out_dir,
+      sat_x = satelite_x,
+      sat_sep <- "xy",
+      sat_y = satelite_y,
+      suffix = paste("plot_lm01", lm01_month, "rsqr_hist.png", sep = "_")
+    )
+  new_file <-
+    write_plot(
+    aplot = plot_lm01_rsqr_hist,
+    out_file = out_file,
+    plot_size = plot_size
+  )
+  return(new_file)
+}
+
+
+
+# #' NOTE: Old implementation!
+# #' @rdname save_plot_lm01_rsqr
+# save_plot_lm01_rsqr_hist <- function(plot_lm01_rsqr_hist, satelite_x,
+#                                      satelite_y, plot_size, out_dir) {
+#   stop("DEPRECATED!")
+#   stopifnot("Tibble expected!" =
+#     inherits(x = plot_lm01_rsqr_hist, what = "tbl"))
+#   lm01_month <- plot_lm01_rsqr_hist <- NULL
+#   res <- 
+#     plot_lm01_rsqr_hist |>
+#     dplyr::mutate(
+#       path_plot_lm01_rsqr_hist = purrr::pmap_chr(
+#         .l = list(plot_lm01_rsqr_hist, lm01_month),
+#         # .f = save_plot_lm01_rsqr_hist,
+#         satelite_x = satelite_x,
+#         satelite_y = satelite_y,
+#         plot_size = plot_size,
+#         out_dir = out_dir
+#       )
+#     )
+#   return(res)
+# }
+
+#NOTE: old implementation
+# #' Save grid plot to file
+# #'
+# #' @description
+# #' Utilitary function. Write the given plot to disc.
+# #'
+# #' @param plot_lm01_pvalue_grid_tb a tibble with the plots of the p.values
+# #' (intercept and slope) for each month.
+# #' @param satelite_x,satelite_y a character(1). Names of the observation
+# #' satelites used for the regression `y ~ x`.
+# #' @param plot_size a list made of the width, height, and units (e.g. cms) of
+# #' the desired plot. 
+# #' @param out_dir a character(1). Path to a directory.
+# #'
+# #' @return a character(1). A path to a PNG file.
+# #'
+# #' @export
+# #'
+# save_plot_lm01_pvalue_intercept_grid <- function(plot_lm01_pvalue_grid_tb,
+#                                                  satelite_x, satelite_y,
+#                                                  plot_size, out_dir) {
+#   stop("DEPRECATED!")
+#   lm01_month <- plot_lm01_pvalue_intercept <- NULL
+#   plot_lm01_pvalue_intercept_grid <- NULL
+#   res <-
+#     plot_lm01_pvalue_grid_tb |>
+#     dplyr::mutate(
+#       path_plot_lm01_pvalue_intercept_grid = purrr::pmap_chr(
+#         #TODO: Update this column name to indicate it is a grid plot.
+#         #.l = list(plot_lm01_pvalue_intercept_grid, lm01_month),
+#         .l = list(plot_lm01_pvalue_intercept, lm01_month),
+#         .f = save_plot_lm01_pvalue_intercept_grid_util,
+#         satelite_x = satelite_x,
+#         satelite_y = satelite_y,
+#         plot_size = plot_size,
+#         out_dir = out_dir
+#       )
+#     )
+#   return(res)
+# }
+
+# save_plot_lm01_rsqr <- function(plot_lm12_rsqr_hist, satelite_x,
+#                                      satelite_y, plot_size, out_dir, suffix) {
+#   out_file <-
+#     get_plot_fname(
+#       out_dir = out_dir,
+#       sat_x = satelite_x,
+#       sat_sep <- "xy",
+#       sat_y = satelite_y,
+#       suffix =suffix  #"plot_lm12_rsqr_hist.png"
+#     )
+#   new_file <-
+#     write_plot(
+#     aplot = plot_lm12_rsqr_hist,
+#     out_file = out_file,
+#     plot_size = plot_size
+#   )
+#   return(new_file)
+# }
+
+#NOTE: This is the old implementation!
+# #' @rdname save_plot_lm01_rsqr
+# save_plot_lm01_rsqr_grid <- function(plot_lm01_rsqr_grid, satelite_x,
+#                                      satelite_y, plot_size, out_dir) {
+#   stop("DEPRECATED!")
+#   stopifnot("Tibble expected!" =
+#     inherits(x = plot_lm01_rsqr_grid, what = "tbl"))
+#   lm01_month <- plot_lm01_rsqr_grid <- NULL
+#   res <- 
+#     plot_lm01_rsqr_grid |>
+#     dplyr::mutate(
+#       path_plot_lm01_rsqr_grid = purrr::map2_chr(
+#         # .l = list(plot_lm01_rsqr_grid, lm01_month),
+#         .x = plot_lm01_rsqr_grid,
+#         .y = lm01_month,
+#         .f = save_plot_lm01_rsqr_grid,
+#         satelite_x = satelite_x,
+#         satelite_y = satelite_y,
+#         plot_size = plot_size,
+#         out_dir = out_dir
+#       )
+#     )
+#   return(res)
+# }

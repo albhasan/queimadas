@@ -5,7 +5,8 @@
 \title{Save plot to file}
 \usage{
 save_plot_lm01_pvalue_slope_grid(
-  plot_lm01_pvalue_grid_tb,
+  plot_lm01_pvalue_slope,
+  lm01_month,
   satelite_x,
   satelite_y,
   plot_size,
@@ -13,8 +14,10 @@ save_plot_lm01_pvalue_slope_grid(
 )
 }
 \arguments{
-\item{plot_lm01_pvalue_grid_tb}{a tibble with the plots of the p.values
-(intercept and slope) for each month.}
+\item{plot_lm01_pvalue_slope}{A plot of the pvalue value of the
+slope  of the 12-month adjusted linear model.}
+
+\item{lm01_month}{a character(1). Month of the linear model in the plot.}
 
 \item{satelite_x, satelite_y}{a character(1). Names of the observation
 satelites used for the regression \code{y ~ x}.}

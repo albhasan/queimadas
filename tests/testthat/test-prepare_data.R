@@ -1,5 +1,57 @@
+
 test_that("get_brazil works", {
-  # TODO:
+
+  table_name <- "fire_foci"
+  test_dir <- tempdir()
+  test_db <- tempfile(
+    pattern = "fake-queimadas1_",
+    tmpdir = test_dir,
+    fileext = ".sqlite"
+  )
+  csv_dir <- system.file("extdata", "sample_csv", package = "queimadas")
+  csv_files <-
+    list.files(
+      path = csv_dir,
+      pattern = "*csv",
+      recursive = TRUE,
+      full.names = TRUE
+    )
+  db_con <- DBI::dbConnect(drv = RSQLite::SQLite(), dbname = test_db)
+  suppressWarnings(
+    suppressMessages(
+      load_to_database(
+        db_con = db_con,
+        file_paths = csv_files,
+        c_types = "ddTcccccdnncd",
+        table_name = table_name,
+        disconnect = TRUE
+      )
+    )
+  )
+
+  db_con <- DBI::dbConnect(drv = RSQLite::SQLite(), dbname = test_db)
+  res <- 
+    get_brazil(
+      db_con = db_con,
+      table_name = table_name
+    ) |>
+    dplyr::collect()
+  DBI::dbDisconnect(db_con)
+  db_con <- DBI::dbConnect(drv = RSQLite::SQLite(), dbname = test_db)
+  area_industrial_tb <-
+    db_con |>
+    dplyr::tbl(table_name) |>
+    dplyr::collect() |>
+    dplyr::filter(id_area_industrial != 0)
+  DBI::dbDisconnect(db_con)
+
+  expect_equal(
+    object = nrow(res),
+    #NOTE: There is one area industrial in the data.
+    expected = 198 - nrow(area_industrial_tb)
+  )
+
+  rm(test_db)
 })
 
 test_that("get_brazil_year_month works", {

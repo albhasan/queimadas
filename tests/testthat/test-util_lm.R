@@ -1,5 +1,29 @@
 test_that("get_lm_equation works", {
-  #TODO:
+
+  x = 101:200
+  y = 0.65 * x + 2345
+  data_df <- data.frame(x = x, y = y)
+  lm_obj <- lm(
+    formula = "y ~ x",
+    data = data_df
+  )
+  expect_equal(
+    object = get_lm_equation(lm_obj),
+    expected = "y = 0.65 * x + 2345"
+  )
+
+  x = 661:823
+  y = 6.66 * x + 7741
+  data_df <- data.frame(x = x, y = y)
+  lm_obj <- lm(
+    formula = "y ~ x",
+    data = data_df
+  )
+  expect_equal(
+    object = get_lm_equation(lm_obj),
+    expected = "y = 6.66 * x + 7741"
+  )
+
 })
 
 test_that("get_lm_r2 works", {

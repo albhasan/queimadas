@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 ###############################################################################
 # RUN SPATIAL JOINS BETWEEN THE ACTIVE FIRES FROM QUEIMADAS AND THE SPATIAL
-# DIVISION
+# DIVISIONS
 ###############################################################################
 
 SCRIPT="/home/alber/Documents/github/queimadas/inst/extdata/scripts/./fire_sp_join.R"

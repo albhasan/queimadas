@@ -1,3 +1,8 @@
+###############################################################################
+# Download ZIP files from the Queimdadas Program, decompress them, and load
+# them into a databse.
+###############################################################################
+
 library(DBI)
 library(dplyr)
 library(logger)
@@ -7,20 +12,23 @@ library(readr)
 library(queimadas)
 
 logger::log_threshold(INFO)
-
 logger::log_info("Script 01_download_bdqueimadas starting...")
-
-out_dir <- "/home/alber/Documents/data/r_packages/queimadas"
-stopifnot("Output directory not found!" = dir.exists(out_dir))
-
 logger::log_info("Reading parameters...")
+
+# Path to directory for storing this script's results.
 out_dir <- "/home/alber/Documents/data/r_packages/queimadas"
 stopifnot("Output directory not found!" = dir.exists(out_dir))
+
+# Path to the database where the CSV are being loaded.
+sqlite_file <- "/home/alber/Documents/data/r_packages/queimadas/fire.sqlite"
+# Name of the table in the database.
+table_name <- "fire_foci"
+
 tmp_dir <- tempdir()
 zip_dir <- file.path(tmp_dir, "zip_dir")
 csv_dir <- file.path(out_dir, "bdqueimadas", "csv")
-sqlite_file <- "/home/alber/Documents/data/r_packages/queimadas/fire.sqlite"
-table_name <- "fire_foci"
+
+# Interpretation of the column datatypes in the CSV files.
 # NOTE: Storing data_pas as character instead of date eases posterior analysis.
 c_types <- "ddccccccdnncd"
 

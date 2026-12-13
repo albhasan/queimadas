@@ -837,10 +837,13 @@ get_plot_lm01_rsqr <- function(lm01_sp, var, polygons_sf, leg) {
 #'
 #' @return a `ggplot2` object.
 #'
+#' @seealso [get_plot_lm12_pvalues_hist()] to get the complementary histogram for
+#' this plot. 
+#'
 #' @export
 #'
-get_plot_lm_pvalues_grid <- function(data_sf, breaks_tb, var_pvalue,
-                                     polygons_sf, leg) {
+get_plot_lm12_pvalues_grid <- function(data_sf, breaks_tb, var_pvalue,
+                                       polygons_sf, leg) {
   pcolor <- NULL
   path_row <- pinterval <- NULL
   p <-
@@ -873,12 +876,15 @@ get_plot_lm_pvalues_grid <- function(data_sf, breaks_tb, var_pvalue,
 #' @param data_sf an `sf` object.
 #' @param breaks_tb a tibble with the categories for the p.values.
 #' @param var_pvalue a columnm in `data_sf` with the p.values.
-#'get_plot_lm01_pvalues_hist
+#'
 #' @return a `ggplot2` object.
+#'
+#' @seealso [get_plot_lm12_pvalues_grid()] to get the complementary grid for this
+#' plot. 
 #'
 #' @export
 #'
-get_plot_lm_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue) {
+get_plot_lm12_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue) {
   pcolor <- pinterval <- NULL
   p <-
     data_sf |>
@@ -919,28 +925,31 @@ get_plot_lm_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue) {
 #'
 #' @return a tibble (`lm_tb`) with additional columns.
 #'
+#' @seealso [get_plot_lm01_pvalues_hist()] to get the complementary histogram for
+#' this plot. 
+#'
 #' @export
 #'
-get_plot_lm01_pvalues_grid <- function(lm_tb, breaks_tb, var_pvalue_intercept,
-                                       var_pvalue_slope, polygons_sf, leg){
+get_plot_lm01_pvalues_grid <- function(lm_tb, breaks_tb,
+                                       var_pvalue_intercept,
+                                       var_pvalue_slope,
+                                       polygons_sf, leg){
   plot_data <- NULL
   p <-
     lm_tb |>
     dplyr::mutate(
       plot_lm01_pvalue_intercept = purrr::map(
         .x = plot_data,
-        .f = get_plot_lm_pvalues_grid,
+        .f = get_plot_lm12_pvalues_grid,
         breaks_tb = breaks_tb,
-        #var_pvalue = lm01_lm01_pvalue_intercept,
         var_pvalue = {{var_pvalue_intercept}},
         polygons_sf = polygons_sf,
         leg = leg
       ),
       plot_lm01_pvalue_slope = purrr::map(
         .x = plot_data,
-        .f = get_plot_lm_pvalues_grid,
+        .f = get_plot_lm12_pvalues_grid,
         breaks_tb = breaks_tb,
-        #var_pvalue = lm01_lm01_pvalue_slope,
         var_pvalue = {{var_pvalue_slope}},
         polygons_sf = polygons_sf,
         leg = leg
@@ -974,17 +983,182 @@ get_plot_lm01_pvalues_hist <- function(lm_tb, breaks_tb, var_pvalue_intercept,
     dplyr::mutate(
       plot_lm01_pvalue_intercept_hist = purrr::map(
         .x = plot_data,
-        .f = get_plot_lm_pvalues_hist,
+        .f = get_plot_lm12_pvalues_hist,
         breaks_tb = breaks_tb,
-        #var_pvalue = lm01_lm01_pvalue_intercept #TODO: remove this line!
         var_pvalue = {{var_pvalue_intercept}}
       ),
       plot_lm01_pvalue_slope_hist = purrr::map(
         .x = plot_data,
-        .f = get_plot_lm_pvalues_hist,
+        .f = get_plot_lm12_pvalues_hist,
         breaks_tb = breaks_tb,
-        #var_pvalue = lm01_lm01_pvalue_slope #TODO: remove this line!
         var_pvalue = {{var_pvalue_slope}}
+      )
+    )
+  return(p)
+}
+
+
+
+#' Get a plot of rsquared in a grid
+#'
+#' @description
+#' Util function. Get a `ggplot2` object made of the spatial data in `dat_sf`
+#' using its column `var_rsquared` after being categorized usign the data in
+#' `breaks_tb`
+#'
+#' @param data_sf an `sf` object.
+#' @param breaks_tb a tibble with the categories for the p.values.
+#' @param var_rsquared a columnm in `data_sf` with the r-squared values.
+#' @param polygons_sf an `sf`` object which outline will be plot on top of
+#' `data_sf`.
+#' @param leg a logical(1). Should the legend be included in the plot?
+#'
+#' @return a `ggplot2` object.
+#'
+#' @seealso [get_plot_lm12_rsquared_hist()] to get the complementary histogram
+#' for this plot. 
+#'
+#' @export
+#'
+get_plot_lm12_rsquared_grid <- function(data_sf, breaks_tb, var_rsquared,
+                                        polygons_sf, leg) {
+  #TODO: Can we merge this function to get_plot_lm12_pvalues_grid?
+  rcolor <- NULL
+  path_row <- rinterval <- NULL
+  p <-
+    data_sf |>
+    classify_rsquared(
+      breaks_tb = breaks_tb,
+      rsquared_col= {{var_rsquared}}
+    ) |>
+    dplyr::select(path_row, rinterval, rcolor) |>
+    get_plot_sf(
+      #NOTE: Use rcolor and don't show the legend. This figure is meant to be
+        #accompanied by the histogram. The colors here would match those of the
+        #histograms and the readers would understant the color meanings in the
+        #map from the histogram.
+      var = rcolor,
+      polygons_sf = polygons_sf,
+      leg = leg
+    )
+  return(p)
+}
+
+
+
+#' Get a histogram of rsquared
+#'
+#' @description
+#' Util function. Get a `ggplot2` object using the column `var_rsquared` after
+#' being categorized usign the data in `breaks_tb`.
+#'
+#' @param data_sf an `sf` object.
+#' @param breaks_tb a tibble with the categories for the rsquared values.
+#' @param var_rsquared a columnm in `data_sf` with the rsquared values.
+#'
+#' @return a `ggplot2` object.
+#'
+#' @seealso [get_plot_lm12_rsquared_grid()] to get the complementary grid for
+#' this plot. 
+#'
+#' @export
+#'
+get_plot_lm12_rsquared_hist <- function(data_sf, breaks_tb, var_rsquared) {
+  #TODO: Can we merge this function to get_plot_lm12_pvalues_hist?
+  rcolor <- rinterval <- NULL
+  p <-
+    data_sf |>
+    sf::st_drop_geometry() |>
+    classify_rsquared(
+      breaks_tb = breaks_tb,
+      rsquared_col = {{var_rsquared}}
+    ) |>
+    dplyr::select(rinterval, rcolor) |>
+    ggplot2::ggplot() +
+    ggplot2::geom_bar(
+      mapping = ggplot2::aes(
+        y = rinterval,
+        group = rinterval,
+        fill = rcolor
+      ),
+      show.legend = FALSE
+    ) +
+    ggplot2::labs(
+      x = "Number of cells",
+      y = "rsquared"
+    )
+  return(p)
+}
+
+
+
+#' Get a plot of r-squared for the montly models' parameters
+#'
+#' @description
+#' Get a `ggplot2` object for each `sp` object contained in it.
+#'
+#' @param lm_tb a tibble with a column (`plot_data`) of `sf` objects.
+#' @param breaks_tb a tibble with the categories for the r-squared values.
+#' @param var_rsquared a columnm in `data_sf` with the r-squared values.
+#' @param polygons_sf an `sf`` object which outline will be plot on top of
+#' @param leg a logical(1). Should the legend be included in the plot?
+#'
+#' @return a tibble (`lm_tb`) with additional columns.
+#'
+#' @seealso [get_plot_lm01_rsquared_hist()] to get the complementary histogram
+#' of this plot.
+#'
+#' @export
+#'
+get_plot_lm01_rsquared_grid <- function(lm_tb, breaks_tb, var_rsquared,
+                                        polygons_sf, leg){
+  plot_data <- NULL
+  p <-
+    lm_tb |>
+    dplyr::mutate(
+      plot_lm01_rsqr_grid = purrr::map(
+        .x = plot_data,
+        # NOTE: Intentional call to the lm12 function.
+        .f = get_plot_lm12_rsquared_grid,
+        breaks_tb = breaks_tb,
+        var_rsquared = {{var_rsquared}},
+        polygons_sf = polygons_sf,
+        leg = leg
+      )
+    )
+  return(p)
+}
+
+
+
+#' Get a histogram of rsquared values of the lm01 models
+#'
+#' @description
+#' Util function. Get a `ggplot2` object using the column `var_rsquared` after
+#' being categorized usign the data in `breaks_tb`.
+#'
+#' @param lm_tb a tibble with a column (`plot_data`) of `sf` objects.
+#' @param breaks_tb a tibble with the categories for the r-squared values.
+#' @param var_rsquared a columnm in `data_sf` with the r-squared values.
+#'
+#' @return a `ggplot2` object.
+#'
+#' @seealso [get_plot_lm01_rsquared_grid()] to get the complementary grid to
+#' this plot.
+#'
+#' @export
+#'
+get_plot_lm01_rsquared_hist <- function(lm_tb, breaks_tb, var_rsquared){
+  plot_data <- NULL
+  p <-
+    lm_tb |>
+    dplyr::mutate(
+      plot_lm01_rsquared_hist = purrr::map(
+        .x = plot_data,
+        #NOTE: Intentional call to the lm12 function.
+        .f = get_plot_lm12_rsquared_hist,
+        breaks_tb = breaks_tb,
+        var_rsquared = {{var_rsquared}}
       )
     )
   return(p)

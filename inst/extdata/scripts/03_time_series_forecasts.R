@@ -1,3 +1,10 @@
+###############################################################################
+# Further explore the data in the database, produce plots to visually inspect
+# trends and seasonalities, analyse time series components, residuals
+# distribution, autocorrelations, and finally do forecast, and compare results,
+# using a statistical (time series) forecasting.
+###############################################################################
+
 library(dplyr)
 library(forecast)
 library(logger)

@@ -1,5 +1,27 @@
 test_that("get_sat_data works", {
-  # TODO:
+
+  expect_error(
+    get_sat_data(
+      sat_name = "fake_name",
+      data_df = data.frame()
+    )
+  )
+
+  p <- paste(1999:2003, sprintf("%02d", 1:7), sep = "-")
+  data_df <- data.frame(
+    satelite = "satx",
+    period = p,
+    n = rnorm(length(p)),
+    p = rnorm(length(p))
+  )
+  res <- 
+    get_sat_data(
+      sat_name = "satx",
+      data_df = data_df
+    )
+  expect_equal(nrow(res), 7)
+  expect_equal(ncol(res), 2)
+
 })
 
 test_that("get_sat_data_cell works", {
@@ -65,7 +87,7 @@ test_that("fit_lm_12_months works", {
 
 })
 
-test_that(" fit_lm_01_months", {
+test_that(" fit_lm_01_months works", {
   # NOTE: fit_lm_01_months finds the overlapping y~x observations by itself.
 
   # Get test data.
@@ -137,7 +159,23 @@ test_that("fit_lm works", {
 })
 
 test_that("overlap_len works", {
-  # TODO:
+  
+  x <- sample(x = 1:49, size = 1):sample(x = 51:99, size = 1)
+  y <- sample(x = 1:49, size = 1):sample(x = 51:99, size = 1)
+  x_df <- data.frame(period = x)
+  y_df <- data.frame(period = y)
+  expected_df <- get_ts_overlap(x_df = x_df, y_df = y_df, cname = "period")
+  res <-
+    overlap_len(
+      x_df = x_df,
+      y_df = y_df,
+      cname = "period"
+    )
+  expect_equal(
+    object = res,
+    expected = nrow(expected_df)
+  )
+
 })
 
 test_that("get_ts_overlap works", {

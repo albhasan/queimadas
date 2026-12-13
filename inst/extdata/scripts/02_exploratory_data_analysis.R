@@ -1,3 +1,9 @@
+###############################################################################
+# Exploratory data analysis of the database, explore correlations, compare
+# peaks in monthyly aggregated data, check trend breaks using bfast, use the
+# found breaks to compare peaks again.
+###############################################################################
+
 library(bfast)
 library(dplyr)
 library(ggcorrplot)
@@ -88,20 +94,6 @@ brazil_ym_tb |>
     values_from = n
   )
 
-
-# brazil_ym_tb |>
-#   add_sat_family() |>
-#   tidyr::pivot_wider(
-#     names_from = satelite,
-#     values_from = n,
-#     names_repair = "universal"
-#   ) |>
-#   dplyr::select(order(colnames(.))) |>
-#   dplyr::relocate(period) |>
-#   dplyr::arrange(period) |>
-#   readr::write_csv(
-#     file = file.path(out_dir, "brasil_satellite_year_month.csv")
-#   )
 
 
 #---- Get satellite pairs for analysis ----

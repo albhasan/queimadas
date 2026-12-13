@@ -8,8 +8,6 @@
 # -o /home/alber/Documents/data/r_packages/queimadas/results/gpkg
 ###############################################################################
 
-#NOTE: Do I need to run for biomes and states? The points already got that information!
-
 suppressMessages(require(dplyr))
 suppressMessages(require(optparse))
 suppressMessages(require(readr))

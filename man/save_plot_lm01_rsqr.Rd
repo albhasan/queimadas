@@ -29,5 +29,5 @@ a tibble, \code{plot_lm01_rsqr_tb} with an additional column
 (\code{path_plot_lm01_rsqr}).
 }
 \description{
-Utilitary function meant to be call from \code{save_plot_lm01_rsqr}.
+Utilitary function meant to be call from \code{save_plot_lm01_rsquared}.
 }

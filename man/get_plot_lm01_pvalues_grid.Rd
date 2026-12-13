@@ -31,3 +31,7 @@ a tibble (\code{lm_tb}) with additional columns.
 \description{
 Get a \code{ggplot2} object for each \code{sp} object contained in it.
 }
+\seealso{
+\code{\link[=get_plot_lm01_pvalues_hist]{get_plot_lm01_pvalues_hist()}} to get the complementary histogram for
+this plot.
+}

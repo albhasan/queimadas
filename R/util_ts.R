@@ -51,7 +51,7 @@ filter_complete_series <- function(x, n_obs) {
   )
   n_period <- satelite_x <- satelite_y <- sat_key <- NULL
 
-  # Find satellits' combinations with 12 observations.
+  # Find satellites' combinations with 12 observations.
   complete_series <-
     x |>
     dplyr::summarize(
@@ -65,7 +65,7 @@ filter_complete_series <- function(x, n_obs) {
     ) |>
     dplyr::select(sat_key)
 
-  # Filter only series with at least 12 observations.
+  # Filter only series with at least n_obs observations.
   res <-
     x |>
     dplyr::mutate(

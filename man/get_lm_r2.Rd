@@ -7,7 +7,7 @@
 get_lm_r2(lm_obj, adjusted)
 }
 \arguments{
-\item{lm_obj}{a linear model object (stats package).}
+\item{lm_obj}{a linear model object (stats package) or a list of them.}
 
 \item{adjusted}{a logical(1). Should we return the adjusted R squared?}
 }

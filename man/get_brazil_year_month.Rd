@@ -17,5 +17,6 @@ retrieve the actual data.
 }
 \description{
 Get data from the database coresponding to Brazil, excluding industrial
-areas, aggregated by year and month.
+areas, aggregated by year and month. Also, data from NPP-375 is split into
+AM and PM.
 }

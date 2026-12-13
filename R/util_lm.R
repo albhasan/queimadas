@@ -33,7 +33,7 @@ get_lm_equation <- function(lm_obj, dig = 3) {
 #' @description
 #' Get the R squared coefficient from a regression object.
 #'
-#' @param lm_obj a linear model object (stats package).
+#' @param lm_obj a linear model object (stats package) or a list of them.
 #' @param adjusted a logical(1). Should we return the adjusted R squared?
 #'
 #' @return a numeric or NA.
