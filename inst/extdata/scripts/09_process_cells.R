@@ -1,3 +1,8 @@
+###############################################################################
+# PROCESS THE RESULTS OF THE REGRESSIONS BY GRIDS' CELL.
+# CRATE PLOTS AND TABLES.
+# EXTRACT THE R2 AND PLOT THEM.
+###############################################################################
 library(dplyr)
 library(ggplot2)
 library(purrr)
@@ -7,6 +12,8 @@ library(tidyr)
 
 library(queimadas)
 
+# TODO: Adapt following code from script 15
+stop("Adapt following code from script 15")
 
 
 #---- Configuration ----
@@ -41,29 +48,29 @@ if (dir.exists(out_dir_tables) == FALSE){
 }
 
 # Read the spatial grid.
-grid_sf <-
-  grid_gpkg |>
-  sf::read_sf() |>
-  dplyr::select(path_row)
+grid_sf <- queimadas::grid_sf
+  # grid_gpkg |>
+  # sf::read_sf() |>
+  # dplyr::select(path_row)
 
 # Use additional data to crop the grid to fit Brazil.
 biomes_sf <-
-  queimadas::biomes_sf |>
-  sf::st_transform(crs = sf::st_crs(grid_sf))
+  queimadas::biomes_sf #|>
+  # sf::st_transform(crs = sf::st_crs(grid_sf))
 
-# Get the grid's path & rows covering Brazil.
-path_row_br <-
-  grid_sf |>
-  sf::st_intersection(y = biomes_sf) |>
-  sf::st_drop_geometry() |>
-  dplyr::pull(path_row) |>
-  unique() |>
-  sort()
-# Filter the grid.
-grid_sf <-
-  grid_sf |>
-  dplyr::filter(path_row %in% path_row_br)
-rm(path_row_br)
+# # Get the grid's path & rows covering Brazil.
+# path_row_br <-
+#   grid_sf |>
+#   sf::st_intersection(y = biomes_sf) |>
+#   sf::st_drop_geometry() |>
+#   dplyr::pull(path_row) |>
+#   unique() |>
+#   sort()
+# # Filter the grid.
+# grid_sf <-
+#   grid_sf |>
+#   dplyr::filter(path_row %in% path_row_br)
+# rm(path_row_br)
 
 # Read the aggregated data for each cell in the grid.
 data_tb <-

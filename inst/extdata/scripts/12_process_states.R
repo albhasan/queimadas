@@ -1,3 +1,8 @@
+###############################################################################
+# PROCESS THE RESULTS OF THE REGRESSIONS BY BRAZILIAN STATE.
+# CRATE PLOTS AND TABLES.
+# EXTRACT THE R2 AND PLOT THEM.
+###############################################################################
 library(dplyr)
 library(ggplot2)
 library(purrr)
@@ -8,6 +13,8 @@ library(tidyr)
 library(queimadas)
 
 
+# TODO: Adapt following code from script 15
+stop("Adapt following code from script 15")
 
 #---- Configuration ----
 
