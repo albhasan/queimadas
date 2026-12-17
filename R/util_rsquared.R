@@ -34,7 +34,7 @@ get_rsquared_breaks <- function() {
   return(rsqr_breaks_tb)
 }
 
-classify_rsquared <- function(dat_tb, breaks_tb, rsquared_col) {
+classify_rsquared <- function(data_tb, breaks_tb, rsquared_col) {
   #TODO: This function is almost identical to classify_pvalues.
   #      Can we merge them?
   rinterval <- NULL
@@ -43,11 +43,10 @@ classify_rsquared <- function(dat_tb, breaks_tb, rsquared_col) {
     all(c("rbreaks", "rcolors", "rnames") %in% colnames(breaks_tb))
   )
   res <-
-    dat_tb |>
+    data_tb |>
     dplyr::mutate(
       rinterval = purrr::map_chr(
         .x = {{rsquared_col}},
-        #.x = rsquared, #TODO: remove this line!
         .f = find_interval_name,
         breaks = breaks_tb[["rbreaks"]],
         bnames = breaks_tb[["rnames"]]

@@ -2,18 +2,33 @@
 % Please edit documentation in R/util_queimadas.R
 \name{get_queimadas_web_table}
 \alias{get_queimadas_web_table}
-\title{Format a forecast to look like Queimadas web table}
+\alias{get_queimadas_web_table2}
+\title{Format a forecast to look like Programa Queimadas web table}
 \usage{
 get_queimadas_web_table(data_tb)
+
+get_queimadas_web_table2(fc_ts, path_row, period, ts_value, ts_upr)
 }
 \arguments{
 \item{data_tb}{a data frame representing a Queimadas forecast.}
+
+\item{fc_ts}{A tibble with a forecast.}
+
+\item{path_row}{a varible with the spatial units of analysis.}
+
+\item{period}{a variable with the time period of aggregation.}
+
+\item{ts_value}{a variable with predictions.}
+
+\item{ts_upr}{a variable with the upper bound of the prediciton. This is
+used to value of the confidence interval.}
 }
 \value{
-a data frame where each year correspond to a row and each column to
-a month.
+a tibble (or NA). The tibble contains year data in the rows and
+month data in the columns.
 }
 \description{
-Given a forecast data frame, format it to look like the the tables used in
-the Queimadas web page.
+Format a tibble (year, month, forecast, etc) into one with years in the rows
+and months in the columns. Version 2 can deal with forecast values
+represented by characters.
 }

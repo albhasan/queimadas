@@ -16,7 +16,7 @@ get_break_lines_year <- function(data_tb, period_col = "period",
                                  break_pattern = "-08$") {
   period <- NULL
   stopifnot("Period column not found!" = period_col %in% colnames(data_tb))
-
+  #TODO: The argument period_col MUST be period. This works but it's wrong.
   res <-
     data_tb |>
     dplyr::select(period) |>

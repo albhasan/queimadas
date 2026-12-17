@@ -4,7 +4,7 @@
 \alias{get_plot_lm12_rsquared_hist}
 \title{Get a histogram of rsquared}
 \usage{
-get_plot_lm12_rsquared_hist(data_sf, breaks_tb, var_rsquared)
+get_plot_lm12_rsquared_hist(data_sf, breaks_tb, var_rsquared, x_lab)
 }
 \arguments{
 \item{data_sf}{an \code{sf} object.}
@@ -12,6 +12,8 @@ get_plot_lm12_rsquared_hist(data_sf, breaks_tb, var_rsquared)
 \item{breaks_tb}{a tibble with the categories for the rsquared values.}
 
 \item{var_rsquared}{a columnm in \code{data_sf} with the rsquared values.}
+
+\item{x_lab}{a character(1). Label for the x axis.}
 }
 \value{
 a \code{ggplot2} object.

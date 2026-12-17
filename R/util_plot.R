@@ -108,54 +108,8 @@ get_plot_fname <- function(out_dir, sat_x, sat_sep, sat_y, suffix) {
 #' @export
 #'
 build_plot_data_ts <- function(x_df, y_df, forecast_df) {
-  period <- n.x <- n.y <- fit <- lwr <- upr <- y <- NULL
-  stopifnot("Data mismatch!" = nrow(x_df) == nrow(forecast_df))
-  plot_data_tb <-
-    tibble::tibble(
-      period  = sort(unique(c(x_df[["period"]], y_df[["period"]])))
-    ) |>
-    dplyr::left_join(
-      y = dplyr::bind_cols(x_df, forecast_df),
-      by = dplyr::join_by(period)
-    ) |>
-    dplyr::left_join(
-      y = y_df ,
-      by = dplyr::join_by(period)
-    ) |>
-    dplyr::select(period, x = n.x, y = n.y, fit, lwr, upr) |> 
-    dplyr::mutate(
-      ts_value = dplyr::if_else(
-        condition = is.na(y),
-        # Avoid negative predictions.
-        true = pmax(0, fit, na.rm = TRUE),
-        false = y
-      )
-    ) |>
-    dplyr::mutate(
-      ts_type = dplyr::if_else(
-        condition = is.na(y),
-        true = "Forecasted",
-        false = "Observed"
-      )
-    ) |>
-    dplyr::mutate(
-      ts_lwr = dplyr::if_else(
-        condition = is.na(y),
-        # Avoid negative confidence intervals.
-        # NOTE: pmax is the vectorized version of max.
-        true = pmax(0, lwr, na.rm = TRUE),
-        false = y
-      )
-    ) |>
-    dplyr::mutate(
-      ts_upr = dplyr::if_else(
-        condition = is.na(y),
-        # Avoid negative confidence intervals.
-        # NOTE: pmax is the vectorized version of max.
-        true = pmax(0, upr, na.rm = TRUE),
-        false = y
-      )
-    )
+  #TODO: refactor calls to this function to call instead build_forecast_ts.
+  plot_data_tb <- build_forecast_ts(x_df, y_df, forecast_df)
   return(plot_data_tb)
 }
 
@@ -512,6 +466,8 @@ save_plot_lm12_rsquared <- function(plot_lm12_rsqr, satelite_x, satelite_y,
 #' @param plot_lm12_rsqr_hist A plot of the histogram of the classified
 #' r-squared values.
 #'
+#' @export
+#'
 save_plot_lm12_rsquared_hist <- function(plot_lm12_rsqr_hist, satelite_x,
                                      satelite_y,
                                      plot_size, out_dir) {
@@ -617,6 +573,8 @@ save_plot_lm12_pvalue_intercept_histogram <- function(
 #' @param plot_lm01_pvalue_intercept_hist a plot of the r-squared value of the
 #' linear model adjustd using monthly samples, independent of the year.
 #' @param lm01_month a character(1). Month of the linear model in the plot.
+#'
+#' @export
 #'
 save_plot_lm01_pvalue_intercept_histogram <- function(
   plot_lm01_pvalue_intercept_hist, lm01_month,
@@ -726,6 +684,8 @@ save_plot_lm12_pvalue_slope_histogram <- function(plot_lm12_pvalue_slope_hist,
 #' @param plot_lm01_pvalue_slope_hist a plot of the r-squared value of the
 #' linear model adjustd using monthly samples, independent of the year.
 #' @param lm01_month a character(1). Month identifier.
+#'
+#' @export
 #'
 save_plot_lm01_pvalue_slope_histogram <- function(
   plot_lm01_pvalue_slope_hist, lm01_month,
@@ -919,6 +879,8 @@ save_plot_lm01_pvalue_slope_grid <- function(
 #' @param plot_lm12_rsqr_grid A plot of the classified r-squared values on a
 #' grid.
 #'
+#' @export
+#'
 save_plot_lm12_rsquared_grid <- function(plot_lm12_rsqr_grid,satelite_x,
                                      satelite_y, plot_size, out_dir) {
   out_file <-
@@ -945,6 +907,8 @@ save_plot_lm12_rsquared_grid <- function(plot_lm12_rsqr_grid,satelite_x,
 #' @param plot_lm01_rsqr_grid A plot of the classified r-squared values on a
 #' grid.
 #' @param lm01_month a character(1). Month identifier.
+#'
+#' @export
 #'
 save_plot_lm01_rsquared_grid <- function(
   #TODO: Is this an histogram or a grid?
@@ -976,6 +940,8 @@ save_plot_lm01_rsquared_grid <- function(
 #'
 #' @param plot_lm01_rsqr_hist A plot of the histogram of the classified
 #' r-squared values.
+#'
+#' @export
 #'
 save_plot_lm01_rsquared_hist <- function(
   plot_lm01_rsqr_hist, lm01_month,
@@ -1108,3 +1074,164 @@ save_plot_lm01_rsquared_hist <- function(
 #     )
 #   return(res)
 # }
+
+
+
+#' Get a plot of observations versus forecast
+#'
+#' @description
+#' Use the given data to produce a plot with a line representing observations
+#' and another line representing the forecaste with confidence intervals.
+#'
+#' @param plot_data a tibble with predictions and observations.
+#' @param period a variable. The aggregated period on which the observations
+#' was made.
+#' @param observation a variable. The values of the observations.
+#' @param ts_value,ts_lwr,ts_upr a variable. The time series (estimated)
+#' observation and its lower and upper bounds.
+#' @param sp_unit a variable. The spatial unit or subdivision.
+#' @param x_lab,y_lab a character(1). The labels for the axis.
+#'
+#' @return a `ggplot2` object.
+#'
+#' @export
+#'
+get_plot_forecast_vs_obs <- function(plot_data, 
+                                     period,
+                                     observation,
+                                     ts_value, ts_lwr, ts_upr,
+                                     sp_unit,
+                                     x_lab, y_lab
+                                     ) {
+  #observation <- NULL
+  period_date <- NULL
+  #ts_lwr <- ts_upr <- ts_value <- NULL
+  #sp_unit <- x_lab <- ylab <- NULL
+  p <-
+    plot_data |>
+    dplyr::mutate(
+      period_date = period_to_date({{period}})
+    ) |>
+    ggplot2::ggplot() +
+    ggplot2::geom_ribbon(
+      mapping = ggplot2::aes(
+        x = period_date,
+        ymin = {{ts_lwr}},
+        ymax = {{ts_upr}},
+      ),
+      fill = "gray80",
+      show.legend = FALSE
+    ) +
+    ggplot2::geom_line(
+      mapping = ggplot2::aes(
+        x = period_date,
+        y = {{ts_value}}
+      ),
+      color = "gray70",
+      show.legend = FALSE
+    ) +
+    ggplot2::geom_point(
+      mapping = ggplot2::aes(
+        x = period_date,
+        y = {{ts_value}},
+        color = "gray60",
+      ),
+      size = 2,
+      shape = 2,
+      show.legend = FALSE
+    ) +
+    ggplot2::geom_line(
+      mapping = ggplot2::aes(
+        x = period_date,
+        y = {{observation}} 
+      ),
+      color = "blue",
+      show.legend = FALSE
+    ) +
+    ggplot2::geom_point(
+      mapping = ggplot2::aes(
+        x = period_date,
+        y = {{observation}}
+      ),
+      color = "blue",
+      size = 2,
+      shape = 1,
+      show.legend = FALSE
+    ) +
+    ggplot2::facet_wrap(
+      facets = ggplot2::vars({{sp_unit}}),
+      scales = "free_y"
+    ) +
+    ggplot2::labs(
+      x = x_lab,
+      y = y_lab
+    )
+  return(p)
+}
+
+
+
+#' Get a forecasting versus observations plot
+#'
+#' @description
+#' Get a ggplot2 plot which compares a forecast versus a set of observations.
+#'
+#' @param obs_tb A data frame of observations.
+#' @param forecast_tb a data frame of forecast values.
+#'
+#' @return A plot (ggplot2) object.
+#'
+#' @export
+#'
+get_plot_forecast_vs_obs_legacy <- function(obs_tb, forecast_tb) {
+  #TODO: Update to rely on the new get_plot_forecast_vs_obs
+  stopifnot(
+    "Missing columns in forecast data" =
+      all(c(
+        "ds", "yhat", "yhat_lower", "yhat_upper"
+      ) %in% colnames(forecast_tb))
+  )
+  stopifnot(
+    "Missing column in observation data" =
+      all(c("satelite") %in% colnames(obs_tb))
+  )
+  ds <- satelite <- y <- yhat <- yhat_lower <- yhat_upper <- NULL
+  fc_tb <-
+    forecast_tb |>
+    dplyr::filter(
+      ds >= min(obs_tb[["ds"]]),
+      ds <= max(obs_tb[["ds"]])
+    )
+  plot_fc_vs_obs <-
+    ggplot2::ggplot() +
+    ggplot2::geom_line(
+      data = fc_tb,
+      color = "blue",
+      mapping = ggplot2::aes(
+        x = ds,
+        y = yhat
+      )
+    ) +
+    ggplot2::geom_ribbon(
+      data = fc_tb,
+      mapping = ggplot2::aes(
+        x = ds,
+        y = yhat,
+        ymin = yhat_lower,
+        ymax = yhat_upper
+      ),
+      linetype = 2,
+      alpha = 0.1
+    ) +
+    ggplot2::geom_point(
+      data = obs_tb,
+      mapping = ggplot2::aes(
+        x = ds,
+        y = y,
+        group = satelite,
+        color = satelite,
+        shape = satelite
+      )
+    )
+  return(plot_fc_vs_obs)
+}

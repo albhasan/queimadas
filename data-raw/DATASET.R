@@ -69,6 +69,10 @@ biomes_sf <-
   biomes_sf |>
   sf::st_transform(crs = sf::st_crs(grid_sf))
 
+brstate_sf <-
+  brstate_sf |>
+  sf::st_transform(crs = sf::st_crs(grid_sf))
+
 # Get the grid's path & rows covering Brazil.
 path_row_br <-
   grid_sf |>
@@ -82,6 +86,33 @@ grid_sf <-
   grid_sf |>
   dplyr::filter(path_row %in% path_row_br)
 rm(path_row_br)
+
+# Get the grid's cell centroids, and match then to states and biomes.
+grid_centroids_sf <-
+  grid_sf |>
+  sf::st_centroid()
+
+grid_centroids <-
+  grid_centroids_sf |>
+  dplyr::select(path_row) |>
+  sf::st_intersection(
+    y = dplyr::select(biomes_sf, abbrev_biome)
+  ) |>
+  sf::st_intersection(
+    y = dplyr::select(brstate_sf, abbrev_state)
+  ) |>
+  sf::st_drop_geometry()
+
+grid_sf <-
+  grid_sf |>
+  dplyr::left_join(
+    y = grid_centroids,
+    by = "path_row"
+  ) |>
+  dplyr::select(
+      "id", "gid", "path_row", "orbita", "ponto",
+      "abbrev_biome", "abbrev_state", "geom"
+  )
 
 usethis::use_data(
   biomes_sf, biomes_tb,

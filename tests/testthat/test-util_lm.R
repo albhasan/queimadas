@@ -96,5 +96,32 @@ test_that("get_lm_residuals works", {
 })
 
 test_that("predict_ci works", {
-  #TODO:
+
+  n_obs <- 100
+  obs <- abs(100 * rnorm(n_obs))
+  pred <- 1.5 * abs(100 * rnorm(n_obs))
+
+  data_df <- data.frame(
+    x = obs,
+    y = pred
+  )
+
+  lm_obj <- lm(formula = "y ~ x", data = data_df)
+
+  res <-
+    predict_ci(
+      lm_obj = lm_obj,
+      new_data = NA,
+      clevel = 0.95
+    )
+
+  expect_equal(
+    obj = nrow(res),
+    expected = n_obs
+  )
+  expect_equal(
+    obj = colnames(res),
+    expected = c("fit", "lwr", "upr")
+  )
+
 })

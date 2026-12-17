@@ -22,7 +22,7 @@ test_that("classify_rsquared works", {
 
   obj <-
     classify_rsquared(
-      dat_tb = dat_tb,
+      data_tb = dat_tb,
       breaks_tb = breaks_tb,
       rsquared_col= rsquared
     )

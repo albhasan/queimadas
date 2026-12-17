@@ -14,6 +14,8 @@ A data frame with 988 rows and 6 columns:
 \item{path_row}{Identifier build using the relative location of the cell in the grid.}
 \item{orbita}{Path as an integer.}
 \item{ponto}{Row as an integer.}
+\item{abbrev_biome}{Biome identifier}.
+\item{abbrev_state}{State identifier.}.
 \item{geom}{Geometry.}
 }
 }

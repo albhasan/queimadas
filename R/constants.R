@@ -20,7 +20,7 @@ get_satellites <- function() {
   return(sat_char)
 }
 
-# TODO: Add satellites operational lives to figures. Perhaps a new funcion?
+# TODO: Add satellites operational lives to figures. Perhaps a new function?
 # https://space.oscar.wmo.int/satellites/view/aqua
 # https://space.oscar.wmo.int/satellites/view/noaa_12
 # https://space.oscar.wmo.int/satellites/view/terra

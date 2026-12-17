@@ -1,6 +1,6 @@
 Package: queimadas
 Title: Statistics from the Brazilian Queimadas Program
-Version: 0.0.0.9056
+Version: 0.0.0.9057
 Authors@R:
     person("Alber", "Sanchez", , "alber.ipia@inpe.br", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7966-2880"))
@@ -42,7 +42,8 @@ Imports:
     tidyquant,
     tidyselect,
     timetk,
-    utils
+    utils,
+    rlang
 LazyData: true
 Config/roxygen2/version: 8.1.2
 Config/Needs/website: rmarkdown

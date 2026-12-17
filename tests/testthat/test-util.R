@@ -18,6 +18,17 @@ test_that("get_base_file_name works", {
 })
 
 test_that("find_interval_name works", {
+
+  #NOTE: Breaks points MUST be non-decreasing!
+  expect_equal(
+    obj = get_pvalue_breaks()[["pbreaks"]],
+    expected = sort(get_pvalue_breaks()[["pbreaks"]])
+  )
+  expect_equal(
+    obj = get_rsquared_breaks()[["pbreaks"]],
+    expected = sort(get_rsquared_breaks()[["pbreaks"]])
+  )
+
   b_tb <- get_pvalue_breaks()
   x <- b_tb[["pbreaks"]]
   breaks <- b_tb[["pbreaks"]]
@@ -33,11 +44,42 @@ test_that("find_interval_name works", {
     expected = bnames
   )
 
+  #NOTE: Remove a bit starting at the 2nd limit of the interval and go on.
+  x <- c(-1.1, -0.2, -0.06, -0.02, 0.009, 0.04, 0.09, 0.9, 99999999)
+  expect_equal(
+    obj = findInterval(x = x, vec = b_tb[["pbreaks"]]),
+    expected = 1:9
+  )
+  res <- find_interval_name(x, breaks, bnames)
+  expect_equal(
+    obj = res,
+    expected = b_tb[["pnames"]][1:9]
+  )
+
+  #NOTE: Add a bit starting at the 1st limit of the interval and go on.
+  x <- c(-9999, -0.99, -0.09, -0.04, -0.009, 0.011, 0.051, 0.11, 1.1)
+  expect_equal(
+    obj = findInterval(x = x, vec = b_tb[["pbreaks"]]),
+    expected = 1:9
+  )
+  res <- find_interval_name(x, breaks, bnames)
+  expect_equal(
+    obj = res,
+    expected = b_tb[["pnames"]][1:9]
+  )
+
   x <- rnorm(17)
   res <- find_interval_name(x, breaks, bnames)
   expect_equal(
     object = length(res),
     expected = length(x)
+  )
+
+  x <- c(Inf, -Inf)
+  res <- find_interval_name(x, breaks, bnames)
+  expect_equal(
+    object = res,
+    expected = rep(NA_character_, times = length(x))
   )
 
 })

@@ -4,7 +4,7 @@
 \alias{get_plot_lm12_pvalues_hist}
 \title{Get a histogram of p.values}
 \usage{
-get_plot_lm12_pvalues_hist(data_sf, breaks_tb, var_pvalue)
+get_plot_lm12_pvalues_hist(data_sf, breaks_tb, var_pvalue, x_lab)
 }
 \arguments{
 \item{data_sf}{an \code{sf} object.}
@@ -12,6 +12,8 @@ get_plot_lm12_pvalues_hist(data_sf, breaks_tb, var_pvalue)
 \item{breaks_tb}{a tibble with the categories for the p.values.}
 
 \item{var_pvalue}{a columnm in \code{data_sf} with the p.values.}
+
+\item{x_lab}{a character(1). Label for the x axis.}
 }
 \value{
 a \code{ggplot2} object.

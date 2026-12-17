@@ -294,7 +294,7 @@ obs_tb <-
   tidyr::unnest(data)
 
 plot_fc_vs_obs <-
-  get_plot_forecast_vs_obs(
+  get_plot_forecast_vs_obs_legacy(
     obs_tb = obs_tb,
     forecast_tb = forecast_tb
   ) +
@@ -329,7 +329,7 @@ satellite_tb <-
   dplyr::mutate(
     plot_fc_vs_obs = purrr::map(
       .x = data,
-      .f = get_plot_forecast_vs_obs,
+      .f = get_plot_forecast_vs_obs_legacy,
       forecast_tb = forecast_tb
     )
   )

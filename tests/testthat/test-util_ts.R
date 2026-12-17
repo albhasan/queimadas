@@ -1,5 +1,34 @@
 test_that("get_break_lines_year works", {
-  # TODO
+
+  y <- 2001:2004
+  m <- 1:12
+  data_tb <- 
+    data.frame(
+      period = create_period(years = y, months = m)
+    )
+
+  res <-
+    get_break_lines_year(
+      data_tb,
+      period_col = "period",
+      break_pattern = "-08$"
+    )
+  expect_equal(
+    obj = res,
+    expected = create_period(years = y, months = 8)
+  )
+
+  res <-
+    get_break_lines_year(
+      data_tb,
+      period_col = "period",
+      break_pattern = "-03$"
+    )
+  expect_equal(
+    obj = res,
+    expected = create_period(years = y, months = 3)
+  )
+
 })
 
 test_that("filter_complete_series works", {

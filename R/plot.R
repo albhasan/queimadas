@@ -1,68 +1,3 @@
-#' Get a forecasting versus observations plot
-#'
-#' @description
-#' Get a ggplot2 plot which compares a forecast versus a set of observations.
-#'
-#' @param obs_tb A data frame of observations.
-#' @param forecast_tb a data frame of forecast values.
-#'
-#' @return A plot (ggplot2) object.
-#'
-#' @export
-#'
-get_plot_forecast_vs_obs <- function(obs_tb, forecast_tb) {
-  stopifnot(
-    "Missing columns in forecast data" =
-      all(c(
-        "ds", "yhat", "yhat_lower", "yhat_upper"
-      ) %in% colnames(forecast_tb))
-  )
-  stopifnot(
-    "Missing column in observation data" =
-      all(c("satelite") %in% colnames(obs_tb))
-  )
-  ds <- satelite <- y <- yhat <- yhat_lower <- yhat_upper <- NULL
-  fc_tb <-
-    forecast_tb |>
-    dplyr::filter(
-      ds >= min(obs_tb[["ds"]]),
-      ds <= max(obs_tb[["ds"]])
-    )
-  plot_fc_vs_obs <-
-    ggplot2::ggplot() +
-    ggplot2::geom_line(
-      data = fc_tb,
-      color = "blue",
-      mapping = ggplot2::aes(
-        x = ds,
-        y = yhat
-      )
-    ) +
-    ggplot2::geom_ribbon(
-      data = fc_tb,
-      mapping = ggplot2::aes(
-        x = ds,
-        y = yhat,
-        ymin = yhat_lower,
-        ymax = yhat_upper
-      ),
-      linetype = 2,
-      alpha = 0.1
-    ) +
-    ggplot2::geom_point(
-      data = obs_tb,
-      mapping = ggplot2::aes(
-        x = ds,
-        y = y,
-        group = satelite,
-        color = satelite,
-        shape = satelite
-      )
-    )
-  return(plot_fc_vs_obs)
-}
-
-
 #' Visual test of time series
 #'
 #' @description
@@ -876,6 +811,7 @@ get_plot_lm12_pvalues_grid <- function(data_sf, breaks_tb, var_pvalue,
 #' @param data_sf an `sf` object.
 #' @param breaks_tb a tibble with the categories for the p.values.
 #' @param var_pvalue a columnm in `data_sf` with the p.values.
+#' @param x_lab a character(1). Label for the x axis.
 #'
 #' @return a `ggplot2` object.
 #'
@@ -884,14 +820,14 @@ get_plot_lm12_pvalues_grid <- function(data_sf, breaks_tb, var_pvalue,
 #'
 #' @export
 #'
-get_plot_lm12_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue) {
+get_plot_lm12_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue, x_lab) {
   pcolor <- pinterval <- NULL
   p <-
     data_sf |>
     sf::st_drop_geometry() |>
     classify_pvalues(
       breaks_tb = breaks_tb,
-      pvalue_col = {{var_pvalue}}
+      pvalue_col = {{var_pvalue}} 
     ) |>
     dplyr::select(pinterval, pcolor) |>
     ggplot2::ggplot() +
@@ -904,7 +840,7 @@ get_plot_lm12_pvalues_hist <- function(data_sf, breaks_tb, var_pvalue) {
       show.legend = FALSE
     ) +
     ggplot2::labs(
-      x = "Number of cells",
+      x = x_lab,
       y = "p-value"
     )
   return(p)
@@ -1055,6 +991,7 @@ get_plot_lm12_rsquared_grid <- function(data_sf, breaks_tb, var_rsquared,
 #' @param data_sf an `sf` object.
 #' @param breaks_tb a tibble with the categories for the rsquared values.
 #' @param var_rsquared a columnm in `data_sf` with the rsquared values.
+#' @param x_lab a character(1). Label for the x axis.
 #'
 #' @return a `ggplot2` object.
 #'
@@ -1063,7 +1000,7 @@ get_plot_lm12_rsquared_grid <- function(data_sf, breaks_tb, var_rsquared,
 #'
 #' @export
 #'
-get_plot_lm12_rsquared_hist <- function(data_sf, breaks_tb, var_rsquared) {
+get_plot_lm12_rsquared_hist <- function(data_sf, breaks_tb, var_rsquared, x_lab) {
   #TODO: Can we merge this function to get_plot_lm12_pvalues_hist?
   rcolor <- rinterval <- NULL
   p <-
@@ -1084,8 +1021,8 @@ get_plot_lm12_rsquared_hist <- function(data_sf, breaks_tb, var_rsquared) {
       show.legend = FALSE
     ) +
     ggplot2::labs(
-      x = "Number of cells",
-      y = "rsquared"
+      x = x_lab,
+      y = "r-squared"
     )
   return(p)
 }

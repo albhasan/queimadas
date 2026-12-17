@@ -6,12 +6,13 @@ test_that("get_modis_collections_dates works", {
   #TODO:
 })
 
+
+
 test_that("get_queimadas_web_table works", {
-  m <- sprintf(fmt = "%02d" , 1:12)
+  m <- 1:12
   y <- 2001:2020
-  p <- expand.grid(y, m)
-  p["period"] <- paste(p[["Var1"]], p[["Var2"]], sep = "-")
-  p <- sort(p[["period"]])
+  p <- create_period(years = y, months = m)
+  m <- sprintf(fmt = "%02d" , 1:12)
 
   fc_df <-
     data.frame(
@@ -340,6 +341,107 @@ test_that("get_queimadas_web_table2 works", {
   expect_equal(
     object = get_queimadas_web_table2(fc_ts),
     expected = NA
+  )
+
+  y <- 2019:2022
+  m <- 1:12
+  lett <- letters[1:5]
+  period <- 
+    sort(
+      apply(
+        X = expand.grid(y, sprintf("%02d", m)),
+        MARGIN = 1,
+        FUN = paste,
+        collapse="-"
+      )
+    )
+  fc_ts <-
+    tibble::tibble(expand.grid(
+      pr = lett,
+      per = period
+    ))
+  fc_ts <-
+    fc_ts |>
+    dplyr::mutate(
+      satx = "satelite_x",
+      saty = "satelite_y"
+    )
+  fc_ts["obs"] <- round(100 + (10 * rnorm(n = nrow(fc_ts), sd = 3)))
+  fc_ts["prd"] <- fc_ts[["obs"]] + (5 * rnorm(n = nrow(fc_ts), sd = 1))
+  res <-
+    get_queimadas_web_table2(
+      fc_ts = fc_ts,
+      path_row = pr,
+      period = per,
+      ts_value = obs,
+      ts_upr = prd
+    )
+
+  expect_equal(
+    obj = ncol(res),
+    expected = 14
+  )
+  expect_equal(
+    obj = colnames(res),
+    expected = c("pr", "y", paste0("m", sprintf("%02d", 1:12)))
+  )
+  expect_equal(
+    obj = nrow(res),
+    expected = length(y) * length(lett)
+  )
+
+  fc_ts <- dplyr::arrange(fc_ts, pr, per, satx, saty)
+  fc_ts_january <-
+    fc_ts |>
+    dplyr::filter(per %in% paste0(y, "-01")) |>
+    dplyr::pull(obs)
+  expect_equal(
+    obj = as.integer(stringr::str_sub(res[["m01"]], start = 1L, end = 3L)),
+    expected = fc_ts_january
+  )
+
+  fc_ts_december <-
+    fc_ts |>
+    dplyr::filter(per %in% paste0(y, "-12")) |>
+    dplyr::pull(obs)
+  expect_equal(
+    obj = as.integer(stringr::str_sub(res[["m12"]], start = 1L, end = 3L)),
+    expected = fc_ts_december
+  )
+
+  fc_ts_august <-
+    fc_ts |>
+    dplyr::filter(per %in% paste0(y, "-08")) |>
+    dplyr::pull(obs)
+  expect_equal(
+    obj = as.integer(stringr::str_sub(res[["m08"]], start = 1L, end = 3L)),
+    expected = fc_ts_august
+  )
+
+})
+
+
+test_that("creaste_period works", {
+
+  p2001 <- paste(2001, sprintf("%02d", 1:12), sep = "-")
+  p2002 <- paste(2002, sprintf("%02d", 1:12), sep = "-")
+  p2003 <- paste(2003, sprintf("%02d", 1:12), sep = "-")
+
+  expect_equal(
+    obj = create_period( years = 2001, months = 1:12),
+    expected = p2001
+  )
+  expect_equal(
+    obj = create_period( years = 2001:2003, months = 1:12),
+    expected = c(p2001, p2002, p2003)
+  )
+  expect_equal(
+    obj = create_period( years = c(2001, 2003), months = 1:12),
+    expected = c(p2001, p2003)
+  )
+  expect_equal(
+    obj = create_period( years = c(2001, 2003), months = 1:8),
+    expected = c(p2001[1:8], p2003[1:8])
   )
 
 })

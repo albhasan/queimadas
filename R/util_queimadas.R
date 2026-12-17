@@ -79,16 +79,31 @@ get_modis_collections_dates <- function() {
   return(res)
 }
 
-#' Format a forecast to look like Queimadas web table
+#
+# @description
+# Given a forecast data frame, format it to look like the the tables used in
+# the Queimadas web page.
+#
+#
+# @return a data frame where each year correspond to a row and each column to
+# a month.
+#
+# @export
+
+
+
+
+#' Format a forecast to look like Programa Queimadas web table
 #'
 #' @description
-#' Given a forecast data frame, format it to look like the the tables used in
-#' the Queimadas web page.
+#' Format a tibble (year, month, forecast, etc) into one with years in the rows
+#' and months in the columns. Version 2 can deal with forecast values 
+#' represented by characters.
 #'
 #' @param data_tb a data frame representing a Queimadas forecast.
 #'
-#' @return a data frame where each year correspond to a row and each column to
-#' a month.
+#' @return a tibble (or NA). The tibble contains year data in the rows and
+#' month data in the columns.
 #'
 #' @export
 #'
@@ -415,65 +430,94 @@ ymv2yrmc <- function(data_df, cyear, cmonth, cvalue) {
 }
 
 
-#' Utilitary to format the given tibble
+
+#' @rdname get_queimadas_web_table
 #'
-#' @description
-#' Format a forecast tibble (year, month, forecast, etc) into one with years in
-#' the rows and months in the columns. This functions can deal with the
-#' forecast values represented by character.
-#'
-#' @param fc_ts A tibble.
-#'
-#' @return a tibble (or NA). The tibble contains year data in the rows and
-#' month data in the columns.
+#' @param fc_ts A tibble with a forecast.
+#' @param path_row a varible with the spatial units of analysis.
+#' @param period a variable with the time period of aggregation.
+#' @param ts_value a variable with predictions.
+#' @param ts_upr a variable with the upper bound of the prediciton. This is
+#' used to value of the confidence interval.
 #'
 #' @export
 #'
-get_queimadas_web_table2 <- function (fc_ts) {
-  ci <- data_ts <- data_ts_web <- m <- path_row <- NULL
-  period <- ts_value <- ts_upr <- ts_value <- y <- NULL
-
+get_queimadas_web_table2 <- function(fc_ts, path_row, period, ts_value, ts_upr) {
+  ci <- data_ts <- data_ts_web <- m <- y <- NULL
   if (nrow(fc_ts) == 0) {
     return(NA)
   }
-
   res <- 
     fc_ts |>
-    dplyr::select(path_row, period, ts_value, ts_upr) |>
-    # Merge forecast and confidence intervals into a single column.
-    # NOTE: Assume the absolute differente from both the lower and upper CI to
-    # the forecast is the same.
-    dplyr::mutate(
-      ci = stringr::str_c("+/-", round(ts_upr - ts_value, digits = 1), sep = ""),
-      ts_value = stringr::str_c(round(ts_value, digits = 1), ci, sep = " ")
-    ) |>
-    dplyr::select(path_row, period, ts_value) |>
-    tidyr::nest(
-      .by = path_row,
-      .key = "data_ts"
-    ) |>
-    dplyr::mutate(
-      data_ts_web = purrr::map(
-        .x = data_ts,
-        .f = function(data_ts, path_row, filepath) {
-          ymrc_tb <-
-            data_ts |>
-            tidyr::separate(
-              col = period,
-              into = c("y", "m"),
-              sep = "-"
-            ) |>
-            dplyr::select(y, m, ts_value) |>
-            ymv2yrmc(
-              cyear = "y",
-              cmonth = "m",
-              cvalue = "ts_value"
-            )
-          return(ymrc_tb)
-        }
-      )
-    ) |>
-    dplyr::select(-data_ts) |>
-    tidyr::unnest(data_ts_web)
+    dplyr::select({{path_row}}, {{period}}, {{ts_value}}, {{ts_upr}}) |>
+  #   # Merge forecast and confidence intervals into a single column.
+  #   # NOTE: Assume the same absolute differente between both, the lower and
+      #   upper CI, to the forecast. That way, we just need the upper CI to
+      #   estimate the difference.
+  dplyr::mutate(
+    ci = stringr::str_c("+/-", round({{ts_upr}} - {{ts_value}}, digits = 1), sep = ""),
+    {{ts_value}} := stringr::str_c(round({{ts_value}}, digits = 1), ci, sep = " ")
+  ) |>
+  dplyr::select({{path_row}}, {{period}}, {{ts_value}}) |>
+  tidyr::nest(
+    .by = {{path_row}},
+    .key = "data_ts"
+  ) |>
+  dplyr::mutate(
+    data_ts_web = purrr::map(
+      .x = data_ts,
+      #.f = function(data_ts, path_row, filepath) {
+      .f = function(data_ts) {
+        ymrc_tb <-
+          data_ts |>
+          tidyr::separate(
+            col = {{period}},
+            into = c("y", "m"),
+            sep = "-"
+          ) |>
+          dplyr::select(y, m, {{ts_value}}) |>
+          #NOTE: Workaround convert the data-masking ts_value into a fixed
+          # column (tmp_val) in order to use the known character name in a call
+          # to ymv2yrmc.
+          dplyr::mutate(
+            tmp_val = {{ts_value}}
+          ) |>
+          ymv2yrmc(
+            cyear = "y",
+            cmonth = "m",
+            cvalue = "tmp_val"
+          )
+        return(ymrc_tb)
+      }
+    )
+  ) |>
+  dplyr::select(-data_ts) |>
+  tidyr::unnest(data_ts_web)
+
   return(res)
+}
+
+
+
+#' Create a period
+#'
+#' @description
+#' Create a period vector using the given information.
+#'
+#' @param years an integer. The years to include.
+#' @param months an integer. The months to include.
+#'
+#' @return a character with periods covering the combination of the given years
+#' and months.
+#'
+#' @export
+#'
+#'
+create_period <- function(years, months) {
+  m <- sprintf(fmt = "%02d" , months)
+  y <- years
+  p <- expand.grid(y, m)
+  p["period"] <- paste(p[["Var1"]], p[["Var2"]], sep = "-")
+  p <- sort(p[["period"]])
+  return(p)
 }

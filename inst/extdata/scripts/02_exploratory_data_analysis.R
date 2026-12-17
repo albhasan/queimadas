@@ -286,7 +286,7 @@ ref_satellite |>
 
 logger::log_info("Line plots...")
 
-logger::log_info("Creaing break lines on August of each year...")
+logger::log_info("Creating break lines on August of each year...")
 break_lines <-
   get_break_lines_year(
     data_tb = brazil_ym_tb,

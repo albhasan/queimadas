@@ -27,7 +27,6 @@ get_base_file_name <- function(file_path) {
 #' @export
 #'
 find_interval_name <- function(x, breaks, bnames) {
-  #TODO: Should I rename this function to get_name_in_interval?
   return(bnames[findInterval(x = x, vec = breaks)])
 }
 
